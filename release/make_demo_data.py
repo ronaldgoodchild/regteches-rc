@@ -55,6 +55,11 @@ hosts = [
     host("core-router", "10.50.0.1", "Network", "admin", "Gateway, DHCP, firewall.", "http://10.50.0.1/", "web"),
     host("wifi-controller", "10.50.0.2", "Network", "admin", "Access-point controller.", "https://10.50.0.2:8443/", "web"),
 ]
+for _h in hosts:  # a plain FTP connection and an FTPS server, for the FTP / SFTP drives page
+    if _h["name"] == "web-prod-01":
+        _h["connections"].append({"type": "ftp", "label": "Old FTP upload", "port": 21, "url": "", "user": ""})
+    if _h["name"] == "nas-backup":
+        _h["file_mode"] = "FTPS"
 import time
 _now = time.time()
 _extra = {

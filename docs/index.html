@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>REGTeches RC - Manual and Tour</title>
 <meta name="description" content="REGTeches RC is a free Windows program that puts SSH, SFTP, Remote Desktop, VNC, RustDesk, tunnels, live server stats and more in one window. This page is the tour and the full manual.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
 <style>
 :root{
   --bg:#0b1220; --panel:#111b2e; --panel2:#16233b; --line:#243556; --text:#e6edf7; --muted:#9db0cd;
@@ -133,31 +133,32 @@ footer.foot{border-top:1px solid var(--line);padding:30px 20px 50px;color:var(--
 <header class="top">
   <div class="bar">
     <button class="iconbtn menu-toggle" id="navToggle" aria-label="Menu">☰</button>
-    <a class="brand" href="#top-of-page"><b>RC</b> REGTeches <small>Remote Connection Manager</small></a>
+    <a class="brand" href="#top-of-page"><img src="assets/favicon.png" alt="" width="30" height="30" style="vertical-align:middle;margin-right:6px">REGTeches <small>Remote Connection Manager</small></a>
     <nav class="main" id="mainNav">
       <a href="features.html">All features</a>
       <a href="#video">Video</a>
       <a href="#gallery">Gallery</a>
       <a href="#manual">Manual</a>
+      <a href="#drives">Drives</a>
       <a href="#menus">Menu reference</a>
       <a href="#shortcuts">Shortcuts</a>
       <a href="#faq">Help &amp; FAQ</a>
-      <a href="#download">Download</a>
+      <a href="#download">Run it</a>
     </nav>
     <span class="spacer"></span>
     <button class="iconbtn" id="themeBtn" title="Light / dark">🌓</button>
-    <a class="btn" href="https://github.com/ronaldgoodchild/regteches-rc/releases/latest" aria-label="Download">⬇ <span>Download</span></a>
+    <a class="btn" href="#drives" aria-label="Drive letters">💽 <span>Drives</span></a>
   </div>
 </header>
 
 <div id="top-of-page"></div>
 <section class="hero">
   <div>
-    <span class="badge">Version 2.19.2 &nbsp;·&nbsp; Free &amp; open source (MIT) &nbsp;·&nbsp; Windows</span>
+    <span class="badge">Version 3.0.0 &nbsp;·&nbsp; Free &amp; open source (MIT) &nbsp;·&nbsp; Windows</span>
     <h1>Every server. <span>One window.</span></h1>
-    <p class="lead">REGTeches RC keeps all the machines you look after in one list and opens them the way you want with one click: a real SSH terminal, drag-and-drop file transfer, Remote Desktop, VNC, RustDesk, tunnels, live CPU / memory / disk stats, network scanning and more.</p>
+    <p class="lead">REGTeches RC keeps all the machines you look after in one list and opens them the way you want with one click: a real SSH terminal, drag-and-drop file transfer, Remote Desktop, VNC, RustDesk, drive letters for network shares and FTP / SFTP servers, tunnels, live CPU / memory / disk stats, network scanning and more.</p>
     <div class="cta">
-      <a class="btn" href="#download">⬇ Get RC</a>
+      <a class="btn" href="#drives">💽 Map your drives</a>
       <a class="btn ghost" href="#manual">📖 Read the manual</a>
       <a class="btn ghost" href="#video">▶ Watch the demo</a>
     </div>
@@ -179,6 +180,7 @@ footer.foot{border-top:1px solid var(--line);padding:30px 20px 50px;color:var(--
   <h2 class="sec">What RC can do</h2>
   <p class="sub">Everything below is built in. Nothing to install on your servers: RC only needs the logins you already use.</p>
   <div class="cards">
+    <div class="card"><div class="ic">💽</div><h3>Drive letters</h3><p>Map network shares, mount SFTP, FTPS and FTP servers as drives, and map or disconnect right from the desktop shortcut.</p></div>
     <div class="card"><div class="ic">🖥</div><h3>A real SSH terminal</h3><p>Full-screen programs (vim, htop, tmux), 256 colours, scrollback, search, auto-reconnect, 8 colour schemes, session recording.</p></div>
     <div class="card"><div class="ic">📁</div><h3>Two-pane file manager</h3><p>SFTP, FTP, FTPS, WebDAV and S3 with drag and drop, a transfer queue (pause, retry), folder sync, built-in editor, copy and paste on the server.</p></div>
     <div class="card"><div class="ic">📊</div><h3>Live server stats</h3><p>CPU, memory, network, disks, processes, services and listening ports, over SSH or from Glances (works for Windows PCs too).</p></div>
@@ -214,31 +216,49 @@ footer.foot{border-top:1px solid var(--line);padding:30px 20px 50px;color:var(--
 
 <h2 id="start">Quick start</h2>
 <p>RC is a single window that lists your servers on the left and opens whatever you click on the right, in tabs. If you can type an IP address, you can use it.</p>
-<h3 id="install">Install</h3>
+<h3 id="install">Install or run RC</h3>
+<p>Get RC from the <a href="https://github.com/ronaldgoodchild/regteches-rc/releases/latest">Releases page</a>, with Scoop, or from source.</p>
 <ul>
-<li><b>Zip (easiest):</b> download <code>REGTeches_RC_v2.19.2.zip</code> from the <a href="https://github.com/ronaldgoodchild/regteches-rc/releases/latest">Releases page</a>, unzip it anywhere (Desktop, Documents, a USB stick) and double-click <code>RC.exe</code>. Nothing is installed. Your servers are saved next to <code>RC.exe</code>, so the whole folder can be moved or copied.</li>
-<li><b>Scoop:</b> <code>scoop bucket add regteches https://github.com/ronaldgoodchild/scoop-regteches</code> then <code>scoop install rc</code>. Update with <code>scoop update rc</code>; your servers are kept between updates.</li>
-<li><b>From source:</b> install Python 3.11 or newer, run <code>pip install -r requirements.txt</code>, then double-click <code>RC.bat</code> (or run <code>python rc_manager.py</code>).</li>
+<li><b>Download:</b> unzip the release zip anywhere and double-click <code>RC.exe</code>. Nothing is installed.</li><li><b>Scoop:</b> <code>scoop bucket add regteches https://github.com/ronaldgoodchild/scoop-regteches</code> then <code>scoop install rc</code>.</li>
+<li><b>From source:</b> install Python 3.11 or newer, run <code>pip install -r requirements.txt</code> in the program's folder, then <code>python rc_manager.py</code>.</li>
+<li><b>FTP / SFTP drives</b> also need rclone and WinFsp: RC offers to <a href="#ftp-setup">install them</a>.</li>
 </ul>
-<div class="note"><b>Windows only.</b> RC uses Windows features for Remote Desktop, saved-password protection and the menus. The EXE is not code-signed, so Windows SmartScreen may show a warning the first time: choose <em>More info</em> then <em>Run anyway</em>.</div>
+<div class="note"><b>Windows only.</b> RC uses Windows features for Remote Desktop, drive mapping, saved-password protection and the menus.</div>
 <h3 id="first-five">Your first five minutes</h3>
 <ol class="steps">
 <li><b>Add a server.</b> Press <kbd>Ctrl</kbd>+<kbd>N</kbd> (or <em>File &gt; Add server</em>). Type a name and the server's IP address or DNS name, then click <b>Save</b>. Only the address is required.</li>
 <li><b>Select it</b> in the list on the left. Its page shows a row of connection buttons: SSH, Files, Remote Desktop, Web and more.</li>
 <li><b>Click how you want to connect.</b> SSH opens a terminal tab; Files opens a two-pane file manager; Remote Desktop starts Windows' own client already filled in.</li>
 <li><b>Stop typing passwords.</b> Open <em>Tools &gt; Credentials &gt; Set up keys for all servers</em>, tick your servers and type each password once. RC installs a key so later logins need no password.</li>
+<li><b>Give it a drive letter.</b> Press <b>💽 Map drives</b> for Windows shares, or <b>📂 Mount drive</b> for SFTP / FTP. See <a href="#drives">Drive letters</a>.</li>
 <li><b>Jump anywhere fast.</b> Press <kbd>Ctrl</kbd>+<kbd>K</kbd>, type a few letters of a server name and press <kbd>Enter</kbd>.</li>
 </ol>
 <figure class="shot"><img src="assets/m01_overview.png" alt="The Overview screen" loading="lazy"><figcaption>The Overview: live status dots, favourites and recently used servers. The server list is on the left, the tab area on the right.</figcaption></figure>
 
 <h2 id="window">The main window</h2>
-<p>The window has four parts:</p>
+<p>The window has these parts:</p>
 <ul>
-<li><b>Menu bar</b> across the top: <em>File, Connect, Servers, Session, View, Tools, Help</em>. The <a href="#menus">menu reference</a> explains every item.</li>
-<li><b>Server list</b> on the left, grouped by the Group you give each server, with a status dot beside every server and a search box on top.</li>
-<li><b>Tab area</b> on the right. The first tab is always the <em>Servers</em> tab (the Overview or the selected server's page). Every terminal, file manager, Stats view and tool opens as another tab.</li>
+<li><b>Menu bar</b> across the top: <em>File, Connect, Drives, Servers, Session, View, Tools, Help</em>. The <a href="#menus">menu reference</a> explains them.</li>
+<li><b>Sidebar</b> down the far left: one click to each page (table below). The highlighted item is the page in front.</li>
+<li><b>Connection buttons</b> under the menu bar for the selected server, including <b>💽 Map drives</b> and <b>📂 Mount drive</b>.</li>
+<li><b>Server list</b>, grouped by the Group you give each server, with a status dot beside every server and a search box on top.</li>
+<li><b>Tab area</b> on the right. The first tab is always <em>Servers</em> (the Overview or the selected server's page). Every terminal, file manager, drive page and tool opens as another tab.</li>
 <li><b>Status bar</b> along the bottom, showing the last action and the version.</li>
 </ul>
+<figure class="shot"><img src="assets/d01_window.png" alt="The main window." loading="lazy"><figcaption>The main window.</figcaption></figure>
+<h3 id="sidebar">The sidebar</h3>
+<table>
+<tr><th>Item</th><th>Opens</th></tr>
+<tr><td>🖥 Servers</td><td>The Overview or the selected server's page</td></tr>
+<tr><td>💽 Drives</td><td><a href="#map-drive">Map network shares</a></td></tr>
+<tr><td>📂 FTP / SFTP</td><td><a href="#ftp-drive">Mount servers as drives</a></td></tr>
+<tr><td>🔗 Connected</td><td><a href="#connected">Every mapped drive</a></td></tr>
+<tr><td>⌕ Quick connect</td><td><a href="#quick">Search and open anything</a></td></tr>
+<tr><td>⇄ Tunnels</td><td><a href="#tunnels">SSH tunnels</a></td></tr>
+<tr><td>▤ Snippets</td><td><a href="#snippets">Saved commands</a></td></tr>
+<tr><td>🔑 Keys</td><td><a href="#keys">Keys for the whole lab</a></td></tr>
+<tr><td>⚙ Settings</td><td><a href="#prefs">Preferences</a></td></tr>
+</table>
 <h3 id="status-dots">Status dots</h3>
 <table>
 <tr><th>Dot</th><th>Meaning</th></tr>
@@ -338,6 +358,123 @@ footer.foot{border-top:1px solid var(--line);padding:30px 20px 50px;color:var(--
 <li><b>Connect through (jump server):</b> reach a machine only visible from another server (a bastion, a Raspberry Pi at a remote site). Pick the jump server; RC logs in there and tunnels the connection through it for SSH, files, tunnels, snippets and key setup. A jump server may use another jump server (up to three deep).</li>
 <li><b>Wake-on-LAN:</b> enter the machine's MAC (<code>AA:BB:CC:DD:EE:FF</code>), then press <b>⏻ Wake</b>. RC sends the standard magic packet and re-checks the status after 20, 45 and 90 seconds. Wake-on-LAN must be enabled in the machine's BIOS and network card, and you must be on the same network.</li>
 </ul>
+
+<h2 id="drives">Drive letters</h2>
+<p>RC can give a server's folders a drive letter, so they show in File Explorer like any other disk. There are two kinds:</p>
+<table>
+<tr><th>Kind</th><th>Use it for</th><th>Where in RC</th></tr>
+<tr><td><b>Network share</b></td><td>Windows file shares on a NAS or PC (<code>\\server\share</code>)</td><td><a href="#map-drive">💽 Drives</a></td></tr>
+<tr><td><b>FTP / SFTP drive</b></td><td>Any server in your list that offers SFTP, FTPS or FTP</td><td><a href="#ftp-drive">📂 FTP / SFTP</a></td></tr>
+</table>
+<figure class="shot"><img src="assets/d01_window.png" alt="The main window with the sidebar" loading="lazy"><figcaption>The sidebar down the left has 💽 Drives, 📂 FTP / SFTP and 🔗 Connected. The selected server also has 💽 Map drives and 📂 Mount drive buttons along the top.</figcaption></figure>
+<h3 id="map-drive">Map a network share</h3>
+<ol class="steps">
+<li>Click <b>💽 Drives</b> in the sidebar (or select a server and press <b>💽 Map drives</b>).</li>
+<li>Click the arrow beside a server to see its shares.</li>
+<li><b>Right-click</b> the share and choose <b>Map drive</b>. RC picks the first free letter. Double-clicking a share does the same.</li>
+<li>Read the line at the bottom of the page: it says how many drives were mapped, or why one failed.</li>
+</ol>
+<figure class="shot"><img src="assets/d02_drives.png" alt="The Drives page" loading="lazy"><figcaption>The Drives page: each server with its shares, the drive letter, the state and the free space.</figcaption></figure>
+<figure class="shot"><img src="assets/d03_drive_menu_unmapped.png" alt="Right-click a share that isn't connected" loading="lazy"><figcaption>Right-click a share that isn't connected: Map drive, or Map as drive letter.</figcaption></figure>
+<h3 id="map-letter">Choose the drive letter</h3>
+<p>Right-click the share, point to <b>Map as drive letter</b> and pick one. Only free letters are listed.</p>
+<figure class="shot"><img src="assets/d04_drive_letters.png" alt="Map as drive letter lists the free letters." loading="lazy"><figcaption>Map as drive letter lists the free letters.</figcaption></figure>
+<p>Or select the share, choose a letter in the <b>Drive letter</b> box at the top and press <b>Map selected</b>.</p>
+<figure class="shot"><img src="assets/d07_pick_letter.png" alt="A share selected with letter R" loading="lazy"><figcaption>A share selected with letter R: chosen at the top.</figcaption></figure>
+<figure class="shot"><img src="assets/d08_mapped.png" alt="After mapping" loading="lazy"><figcaption>After mapping: the share shows R:, Connected and its free space.</figcaption></figure>
+<h3 id="map-several">Map several at once</h3>
+<ul>
+<li>Hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd> to select several shares, then right-click and choose <b>Map drives</b>. A letter you choose goes to the first; the others get free letters.</li>
+<li>Right-click a <b>server's name</b> and choose <b>Map all shares on this server</b>.</li>
+</ul>
+<figure class="shot"><img src="assets/d06_server_menu.png" alt="Right-click a server's name to act on all of its shares." loading="lazy"><figcaption>Right-click a server's name to act on all of its shares.</figcaption></figure>
+<h3 id="open-move">Open a drive, or move it to another letter</h3>
+<p>Right-click a connected share. <b>Open</b> shows it in File Explorer (so does a double-click). <b>Move to drive letter</b> maps it on the new letter first and only then removes the old one, so you never lose a working drive.</p>
+<figure class="shot"><img src="assets/d05_drive_menu_mapped.png" alt="Right-click a connected share" loading="lazy"><figcaption>Right-click a connected share: Move to drive letter, Open, Disconnect, Copy address.</figcaption></figure>
+<h3 id="scan-shares">Find a server's shares</h3>
+<ol class="steps">
+<li>Select the server in the list on the left and press <b>💽 Map drives</b>. A server the Drives page doesn't know yet is scanned and added.</li>
+<li>To look again later, right-click it on the Drives page and choose <b>Scan server for shares</b> (or select it and press <b>Scan</b>).</li>
+</ol>
+<figure class="shot"><img src="assets/d10_scanned.png" alt="After a scan, new shares are added and the bottom line says how many." loading="lazy"><figcaption>After a scan, new shares are added and the bottom line says how many.</figcaption></figure>
+<div class="note">If a share asks for a login RC doesn't have, connect to the server once in File Explorer and let Windows remember the password. This version has no screen for editing drive logins or the drive server list.</div>
+<h3 id="disconnect-drive">Disconnect a drive</h3>
+<ol class="steps">
+<li>Right-click the share on the Drives page (or the drive on the Connected page).</li>
+<li>Choose <b>Disconnect</b> followed by its letter, or press the <b>Disconnect</b> button.</li>
+<li>Answer <b>Yes</b>. Nothing is disconnected until you do. Files open on that drive are closed.</li>
+</ol>
+<figure class="shot" style="max-width:460px"><img src="assets/d09_confirm_disconnect.png" alt="Disconnect question" loading="lazy"><figcaption>RC asks before it disconnects.</figcaption></figure>
+<h3 id="connected">See and manage every mapped drive</h3>
+<p><b>🔗 Connected</b> lists all drives mapped on this PC, including ones mapped outside RC.</p>
+<figure class="shot"><img src="assets/d11_connected.png" alt="Connected drives, with where each goes, its state and free space." loading="lazy"><figcaption>Connected drives, with where each goes, its state and free space.</figcaption></figure>
+<table>
+<tr><th>To</th><th>Do this</th></tr>
+<tr><td>Open a drive</td><td>Double-click it, or press <b>📂 Open</b> (up to four at a time)</td></tr>
+<tr><td>Disconnect some</td><td>Select them and press <b>Disconnect selected</b>, or right-click</td></tr>
+<tr><td>Disconnect everything</td><td>Press <b>Disconnect all</b></td></tr>
+<tr><td>Fix drives shown as Disconnected</td><td>Press <b>Reconnect broken</b>, or right-click one and choose <b>Reconnect broken drives</b></td></tr>
+<tr><td>Copy where a drive goes</td><td>Right-click it and choose <b>Copy address</b></td></tr>
+<tr><td>Update the list</td><td>Press <b>⟳ Refresh</b></td></tr>
+</table>
+<figure class="shot"><img src="assets/d12_connected_menu.png" alt="Right-click a drive on the Connected page." loading="lazy"><figcaption>Right-click a drive on the Connected page.</figcaption></figure>
+<figure class="shot" style="max-width:460px"><img src="assets/d13_confirm_disconnect_two.png" alt="Question for two drives" loading="lazy"><figcaption>Disconnecting several asks once and lists the letters.</figcaption></figure>
+<h3 id="ftp-setup">FTP / SFTP drives: install the two helpers (once)</h3>
+<p>These drives need two free programs, <b>rclone</b> and <b>WinFsp</b>.</p>
+<ol class="steps">
+<li>Click <b>📂 FTP / SFTP</b> in the sidebar. If a helper is missing, the bottom line says so.</li>
+<li>Press <b>Install rclone / WinFsp…</b> and answer <b>Yes</b>. A window installs them with <code>winget</code>; Windows may ask for permission.</li>
+<li>When it has finished, press <b>⟳</b>.</li>
+</ol>
+<figure class="shot"><img src="assets/d21_install_tools.png" alt="The install button appears only while a helper is missing." loading="lazy"><figcaption>The install button appears only while a helper is missing.</figcaption></figure>
+<h3 id="ftp-drive">Mount a server as a drive</h3>
+<ol class="steps">
+<li>Click <b>📂 FTP / SFTP</b>. Every SFTP, FTPS and FTP connection in your server list is there.</li>
+<li><b>Right-click</b> the server and choose <b>Mount drive</b> (or double-click it).</li>
+<li>If RC has no saved login, type it. With an SSH key, nothing needs typing.</li>
+<li>Answer any question about the server (see below). The drive then appears in File Explorer.</li>
+</ol>
+<figure class="shot"><img src="assets/d14_ftp.png" alt="The FTP / SFTP page. docker-host is already mounted as S" loading="lazy"><figcaption>The FTP / SFTP page. docker-host is already mounted as S:.</figcaption></figure>
+<figure class="shot"><img src="assets/d15_ftp_menu.png" alt="Right-click a server" loading="lazy"><figcaption>Right-click a server: Mount drive, Mount as drive letter, or a folder on the server.</figcaption></figure>
+<p><b>Quicker ways:</b> select a server and press <b>📂 Mount drive</b> at the top, or right-click it in the server list and choose <b>📂 Mount as drive (SFTP / FTP)</b>. A server with one file connection is mounted straight away. The same menu has <b>💽 Map network drives</b>.</p>
+<figure class="shot"><img src="assets/d22_server_list_menu.png" alt="The server list's right-click menu has both drive items near the bottom." loading="lazy"><figcaption>The server list's right-click menu has both drive items near the bottom.</figcaption></figure>
+<h3 id="ftp-letter">Choose the letter, or show one folder</h3>
+<ul>
+<li><b>Letter:</b> right-click and point to <b>Mount as drive letter</b>.</li>
+<li><b>Folder:</b> right-click and choose <b>Mount a folder on the server…</b>. Type the folder (start with <code>/</code> for a full path, or leave it empty for the login's own folder). RC remembers it.</li>
+</ul>
+<figure class="shot"><img src="assets/d16_ftp_letters.png" alt="Mount as drive letter lists the free letters." loading="lazy"><figcaption>Mount as drive letter lists the free letters.</figcaption></figure>
+<figure class="shot"><img src="assets/d18_ftp_folder.png" alt="Typing the folder to show as the drive." loading="lazy"><figcaption>Typing the folder to show as the drive.</figcaption></figure>
+<h3 id="ftp-questions">Questions RC may ask</h3>
+<p><b>New server (SFTP).</b> The first time, RC shows the server's key fingerprint. Say <b>Yes</b> if you expect it. A key RC's terminal already trusts is accepted without asking. If the title says the key has <b>changed</b>, say No unless you know the server was rebuilt.</p>
+<figure class="shot" style="max-width:460px"><img src="assets/d20_new_server_key.png" alt="New server question" loading="lazy"><figcaption>The first connection to an SFTP server (example fingerprint).</figcaption></figure>
+<p><b>Plain FTP.</b> The password and files travel unencrypted. RC asks once per connection; use SFTP or FTPS if the server offers it.</p>
+<figure class="shot" style="max-width:460px"><img src="assets/d19_plain_ftp.png" alt="Plain FTP warning" loading="lazy"><figcaption>The plain FTP warning.</figcaption></figure>
+<p><b>Certificate not trusted (FTPS).</b> Normal for a home server with its own certificate. Yes accepts it for that server.</p>
+<h3 id="ftp-manage">Open, disconnect and reconnect FTP / SFTP drives</h3>
+<p>Right-click a mounted server for <b>Open</b> and <b>Disconnect</b>. If files are still being uploaded, RC says so and asks again before forcing it; unsent files stay on this PC and go the next time that server is mounted.</p>
+<figure class="shot"><img src="assets/d17_ftp_menu_mounted.png" alt="Right-click a mounted server" loading="lazy"><figcaption>Right-click a mounted server: Open, Disconnect, Copy address, Edit server.</figcaption></figure>
+<ul>
+<li>These drives stay when RC is closed.</li>
+<li>They are not restored after Windows restarts: mount them again.</li>
+<li>A drive that stopped shows <b>Disconnected</b>: right-click it and choose <b>Reconnect</b>.</li>
+</ul>
+<h3 id="ftp-cannot">Servers that can't be a drive</h3>
+<p>These show <b>Can't be a drive</b>, and trying one tells you why: it is reached through a jump server or a proxy, it asks for a one-time code, or it uses a PuTTY <code>.ppk</code> key (export it in OpenSSH format). WebDAV and S3 storage are not offered as drives.</p>
+<h3 id="shortcut-menu">Map and disconnect from the desktop shortcut</h3>
+<p>You don't have to open RC first.</p>
+<figure class="shot"><img src="assets/d25_shortcut_menu.png" alt="Desktop shortcut right-click menu" loading="lazy"><figcaption>Right-click the REGTeches RC v3 shortcut, then Show more options.</figcaption></figure>
+<ol class="steps">
+<li>Right-click the <b>REGTeches RC v3</b> shortcut on the desktop.</li>
+<li>On Windows 11 choose <b>Show more options</b> (or hold <kbd>Shift</kbd> while right-clicking).</li>
+<li>Choose <b>Map a drive…</b> or <b>Disconnect a drive…</b>.</li>
+</ol>
+<p><b>Map a drive</b> lists the saved network shares that aren't connected. Double-click one, or select several (<kbd>Ctrl</kbd> / <kbd>Shift</kbd>, or a server's name for all of its shares), choose a letter if you like and press <b>Map</b>.</p>
+<figure class="shot" style="max-width:640px"><img src="assets/d23_pick_map.png" alt="Map a drive window" loading="lazy"><figcaption>The Map a drive window.</figcaption></figure>
+<p><b>Disconnect a drive</b> lists every mapped drive, FTP and SFTP ones included. Select, press <b>Disconnect</b> and answer Yes.</p>
+<figure class="shot" style="max-width:640px"><img src="assets/d24_pick_disconnect.png" alt="Disconnect a drive window" loading="lazy"><figcaption>The Disconnect a drive window.</figcaption></figure>
+<p>To mount an FTP or SFTP drive, press <b>Open the app</b> and use the FTP / SFTP page. If RC is already open, switch to it instead, or you will have two copies running.</p>
+<div class="note">These two menu items were added to this PC's shortcut. They are tied to its name, so renaming the shortcut removes them, and they do not appear on other PCs by themselves.</div>
 
 <h2 id="terminal">The SSH terminal</h2>
 <p>The in-app terminal is a real terminal emulator, so programs that take over the screen work: <b>vim, nano, htop, top, less, mc, tmux</b>. When you quit them your shell screen returns exactly as you left it.</p>
@@ -463,7 +600,7 @@ assword =&gt; ${password}
 </ul>
 <div class="warn"><b>Scan only networks you are allowed to scan.</b> RC makes plain connections only and installs nothing anywhere.</div>
 <h3 id="tunnels">SSH tunnels</h3>
-<p><em>Tools &gt; Network &gt; SSH tunnels</em> (or the Tunnels button). Three kinds: <b>Local</b> (a port on this PC reaches a service behind the server), <b>Remote</b> (a port on the server reaches something on this PC) and <b>Dynamic</b> (a SOCKS5 proxy). Start and stop with one click; <b>Open in browser</b> for local ones.</p>
+<p><em>Tools &gt; Network &gt; SSH tunnels</em> (or <b>⇄ Tunnels</b> in the sidebar). Three kinds: <b>Local</b> (a port on this PC reaches a service behind the server), <b>Remote</b> (a port on the server reaches something on this PC) and <b>Dynamic</b> (a SOCKS5 proxy). Start and stop with one click; <b>Open in browser</b> for local ones.</p>
 <figure class="shot"><img src="assets/m16_tunnels.png" alt="Tunnels" loading="lazy"><figcaption>The Tunnels tab.</figcaption></figure>
 <p>Example: Local, listen <code>8081</code>, destination <code>10.0.0.20:5000</code> through your Linux box, then open <code>http://127.0.0.1:8081</code>. Tunnels use the server's saved login or key and stop when you close RC. They listen on 127.0.0.1 (this PC only) unless you type <code>0.0.0.0</code>, and RC asks before allowing that.</p>
 <h3 id="proxies">Proxies</h3>
@@ -495,7 +632,7 @@ assword =&gt; ${password}
 <p><em>Tools &gt; Credentials &gt; Identities</em>. An identity is a reusable login: a name, a username and either a password, a key file, or "SSH agent / default keys". Pick it on a server's Login page under <b>Saved login (identity)</b>. That server then uses the identity <em>instead of</em> its own username and password, so changing a password once changes it for every server that uses it. Deleting an identity sends its servers back to their own settings.</p>
 <figure class="shot"><img src="assets/m11_identities.png" alt="Identities" loading="lazy"><figcaption>The Identities tab.</figcaption></figure>
 <h3 id="keys">One-click keys for the whole lab</h3>
-<p><em>Tools &gt; Credentials &gt; Set up keys for all servers</em> (or the 🔑 Keys button) creates one ed25519 key for <em>this PC</em>, with no passphrase and no expiry, and installs it on every server you tick. Type each password once; RC installs the public key (Linux, Synology, routers with Dropbear, Windows OpenSSH), tests a key-only login and remembers the key for that server. Servers that already accept the key are skipped. Using a second PC? Run Keys there too: each PC gets its own key and no private key is ever copied between machines.</p>
+<p><em>Tools &gt; Credentials &gt; Set up keys for all servers</em> (or <b>🔑 Keys</b> in the sidebar) creates one ed25519 key for <em>this PC</em>, with no passphrase and no expiry, and installs it on every server you tick. Type each password once; RC installs the public key (Linux, Synology, routers with Dropbear, Windows OpenSSH), tests a key-only login and remembers the key for that server. Servers that already accept the key are skipped. Using a second PC? Run Keys there too: each PC gets its own key and no private key is ever copied between machines.</p>
 <figure class="shot"><img src="assets/m17_keys.png" alt="Keys tab" loading="lazy"><figcaption>The Keys tab.</figcaption></figure>
 <h3 id="hostkeys">Trusted host keys</h3>
 <p>The first time you reach an SSH / SFTP server you are shown its key fingerprint and asked to trust it. If the key later <b>changes</b>, RC refuses to connect and warns you. <em>Tools &gt; Credentials &gt; Trusted host keys</em> lists every trusted key; if a server was rebuilt, select it and click <b>Forget</b>, and the next connection asks you to trust the new key.</p>
@@ -523,7 +660,7 @@ assword =&gt; ${password}
 <li><b>Not included:</b> SSH key <em>files</em> (copy your <code>~\.ssh</code> folder yourself; RC tells you how many servers use one), command history and settings.</li>
 <li>A safety copy of your server list is saved first (<code>hosts.json.before-restore-&lt;time&gt;</code>).</li>
 </ul>
-<div class="tip"><b>Simplest alternative:</b> RC keeps all its data next to <code>RC.exe</code>, so copying the whole folder to a USB stick also works for everything except saved passwords.</div>
+<div class="tip"><b>Simplest alternative:</b> RC keeps its data in the program’s folder, so copying the whole folder to a USB stick also works for everything except saved passwords.</div>
 
 <h3 id="sync">Sync through a folder</h3>
 <figure class="shot"><img src="assets/m21b_folder_sync.png" alt="Folder sync" loading="lazy"><figcaption>Folder sync settings.</figcaption></figure>
@@ -585,6 +722,16 @@ assword =&gt; ${password}
 <h3>Connect</h3>
 <figure class="shot"><img src="assets/menu_connect.png" alt="Connect menu" loading="lazy"><figcaption>The Connect menu: the same actions as the buttons on a server's page.</figcaption></figure>
 <p>One item per connection type for the selected server: SSH (in app), Files, Live stats, Remote Desktop, VNC, RustDesk, Web, PowerShell (remote), SSH (separate window), Mail, Network share, Ping, Wake-on-LAN and Check this server. See <a href="#connect">Connecting</a>.</p>
+<h3>Drives</h3>
+<figure class="shot"><img src="assets/menu_drives.png" alt="Drives menu" loading="lazy"><figcaption>The Drives menu.</figcaption></figure>
+<table>
+<tr><th>Item</th><th>What it does</th></tr>
+<tr><td>💽 Map drives…</td><td>Opens the <a href="#map-drive">Drives page</a>.</td></tr>
+<tr><td>Map the selected server's shares</td><td>Shows that server on the Drives page, scanning it if it is new.</td></tr>
+<tr><td>📂 FTP and SFTP drives…</td><td>Opens the <a href="#ftp-drive">FTP / SFTP page</a>.</td></tr>
+<tr><td>Mount the selected server as a drive</td><td>Mounts its SFTP / FTP connection.</td></tr>
+<tr><td>🔗 Connected drives</td><td>Opens the <a href="#connected">Connected page</a>.</td></tr>
+</table>
 <h3>Servers</h3>
 <figure class="shot"><img src="assets/menu_servers.png" alt="Servers menu" loading="lazy"><figcaption>The Servers menu: group, then server, then how to connect.</figcaption></figure>
 <p>Every server, grouped, with every connection it has (including extras). Handy when you like menus better than the list.</p>
@@ -638,14 +785,16 @@ assword =&gt; ${password}
 </div>
 <h3 id="rightclick">Right-click menus</h3>
 <ul>
-<li><b>A server in the list:</b> its default action first, then Edit, Duplicate, Favourite, Notes…, and a <b>More</b> submenu with the less-used connections (ping, wake, mail, shares…).</li>
+<li><b>A server in the list:</b> its connections, a <b>More</b> submenu (ping, wake, mail, shares…), <b>📂 Mount as drive (SFTP / FTP)</b>, <b>💽 Map network drives</b>, Notes, Edit and so on.</li>
+<li><b>A share or drive:</b> see <a href="#drives">Drive letters</a>.</li>
+<li><b>The desktop shortcut:</b> <a href="#shortcut-menu">Map a drive… and Disconnect a drive…</a></li>
 <li><b>A tab:</b> Duplicate, Rename, Lock, Close, Close others / to the right / to the left.</li>
 <li><b>A terminal:</b> Copy, Paste, Colours, Font, Scrollback, Copy on select, Zmodem, Clear screen (keep scrollback), Save output to a file…</li>
 <li><b>A file:</b> see <a href="#files">File manager</a>.</li>
 </ul>
 
 <h2 id="data">Where RC keeps things</h2>
-<p>All data lives in the folder that holds <code>RC.exe</code> (or the Scoop persist folder, or the folder named by the <code>RC_DATA_DIR</code> environment variable). Back these up to keep your setup; never publish them.</p>
+<p>Data lives in the program's folder (or the folder named by the <code>RC_DATA_DIR</code> environment variable). Back these up to keep your setup; never publish them.</p>
 <table>
 <tr><th>File or folder</th><th>Holds</th></tr>
 <tr><td><code>hosts.json</code></td><td>Your servers, with saved passwords encrypted for your Windows account</td></tr>
@@ -655,10 +804,18 @@ assword =&gt; ${password}
 <tr><td><code>identities.json</code>, <code>proxies.json</code>, <code>workspaces.json</code></td><td>Shared logins, proxies, split-view layouts</td></tr>
 <tr><td><code>recordings\</code>, <code>logs\</code></td><td>Terminal recordings and session logs</td></tr>
 <tr><td><code>rc.log</code></td><td>What RC did and any problems (never passwords). Rotated at 512 KB.</td></tr>
+<tr><td><code>drives\</code></td><td>The drive server list and FTP / SFTP drive options (no passwords)</td></tr>
+<tr><td><code>%LOCALAPPDATA%\REGTeches\RC-merged\</code></td><td>Saved drive-share logins (encrypted for your Windows account) and the drive history</td></tr>
 </table>
 <p>A damaged <code>hosts.json</code> is never overwritten: RC moves it aside as <code>hosts.json.corrupt-&lt;time&gt;</code> and starts empty, so a typo cannot wipe your list. Bad values (like a port that is not 1-65535) are repaired and noted in the log.</p>
 
 <h2 id="faq">Help &amp; FAQ</h2>
+<h3>A share won't map.</h3>
+<p>The state column says why. <em>Server is offline</em>: check it is on. A login error: open <code>\\server</code> in File Explorer once, tick <em>Remember my credentials</em>, then map again. Windows allows only one user name per server at a time, so disconnect other drives from it if names clash.</p>
+<h3>Map a drive… isn't in the shortcut's menu.</h3>
+<p>On Windows 11 choose <em>Show more options</em>. The items work only on a shortcut named <code>REGTeches RC v3</code> on a PC where they were added.</p>
+<h3>My FTP / SFTP drive vanished after a restart.</h3>
+<p>That is expected in this version: mount it again.</p>
 <h3>A server shows a red dot but I know it is on.</h3>
 <p>RC tries the SSH port, the Remote Desktop port, then a ping. A machine with a firewall that blocks all three, or one only reachable through a proxy or jump server, may look down. Give it a proxy or jump server on the Network page, add its other addresses, or click <b>✔ Check this server</b> to see exactly what answered. <em>Refused</em> means nothing is listening (fine if you do not use that service); <em>no answer</em> means a firewall dropped it or the machine is off.</p>
 <h3>"Host key changed" and the connection is refused.</h3>
@@ -678,6 +835,9 @@ assword =&gt; ${password}
 <li>The terminal does not send mouse events to programs and does not show sixel / image output. Wide (CJK / emoji) characters line up approximately.</li>
 <li>Without a saved login, Remote Desktop asks for the password in the normal Windows window.</li>
 <li>Windows only.</li>
+<li>This version has no drive profiles, no mapping at sign-in, no tray icon and no editor for the drive server list or drive logins (use Quick Drive Mapper for those).</li>
+<li>FTP / SFTP drives can't go through jump servers or proxies, and are not restored after a restart.</li>
+<li>Mounting an FTPS drive has not been tested against a real server.</li>
 </ul>
 <h3>Security notes</h3>
 <ul>
@@ -687,26 +847,15 @@ assword =&gt; ${password}
 <li>Keep <code>hosts.json</code>, <code>known_hosts</code>, <code>identities.json</code>, <code>proxies.json</code>, <code>notes.json</code>, <code>rc.log</code> and your backups private.</li>
 </ul>
 
-<h2 id="download">Download and licence</h2>
+<h2 id="download">Licence and this version</h2>
 <p>RC is free and open source under the <b>MIT licence</b>. Copyright © 2026 Ronald Goodchild (REGTeches), Jacksonville, Florida.</p>
-<div class="cta">
-  <a class="btn" href="https://github.com/ronaldgoodchild/regteches-rc/releases/latest">⬇ Download RC 2.19.2 (zip)</a>
-  <a class="btn ghost" href="https://github.com/ronaldgoodchild/regteches-rc">View the source on GitHub</a>
-  <a class="btn ghost" href="https://github.com/ronaldgoodchild/regteches-rc/blob/main/CHANGELOG.md">What changed in each version</a>
-</div>
-<table>
-<tr><th>Option</th><th>Command or link</th></tr>
-<tr><td>Zip with <code>RC.exe</code></td><td><a href="https://github.com/ronaldgoodchild/regteches-rc/releases/latest">GitHub Releases</a></td></tr>
-<tr><td>Scoop</td><td><code>scoop bucket add regteches https://github.com/ronaldgoodchild/scoop-regteches</code> then <code>scoop install rc</code></td></tr>
-<tr><td>Source</td><td><code>pip install -r requirements.txt</code> then <code>python rc_manager.py</code></td></tr>
-</table>
-<p>Requirements for the source version: Python 3.11+, <code>paramiko</code> (SSH), <code>pyte</code> (terminal), <code>pyserial</code> (Serial), <code>cryptography</code>.</p>
+<p>This manual describes <b>version 3.0.0</b>. See <a href="#install">Install or run RC</a>. Requirements for running from source: Python 3.11+, <code>paramiko</code> (SSH), <code>pyte</code> (terminal), <code>pyserial</code> (Serial), <code>cryptography</code>; rclone and WinFsp for FTP / SFTP drives.</p>
 
 </article>
 </div>
 
 <footer class="foot">
-  <p><b>REGTeches RC</b> · Remote Connection Manager 2.19.2 · Developed by Ronald Goodchild · REGTeches, Jacksonville FL · MIT licence</p>
+  <p><b>REGTeches RC</b> · Remote Connection Manager 3.0.0 · Developed by Ronald Goodchild · REGTeches, Jacksonville FL · MIT licence</p>
   <p>All pictures and the video on this page use sample data. No real servers, addresses or logins are shown.</p>
 </footer>
 
@@ -725,6 +874,11 @@ assword =&gt; ${password}
   /* gallery */
   var G=[
    ['m01_overview','The Overview','Live status dots, favourites, recents'],
+   ['d02_drives','Drive letters','Map network shares'],
+   ['d04_drive_letters','Right-click to map','Choose any free letter'],
+   ['d11_connected','Connected drives','Open, disconnect, reconnect'],
+   ['d14_ftp','FTP / SFTP drives','Any server as a drive letter'],
+   ['d23_pick_map','From the desktop shortcut','Map without opening RC'],
    ['m02_server_buttons','A server\'s page','Every way in, one click'],
    ['m03_add_general','Add a server','A form with one page per topic'],
    ['m04_ssh_terminal','SSH terminal','A real terminal tab'],

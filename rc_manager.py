@@ -47,8 +47,10 @@ try:
 except ImportError:  # shown as a friendly message when SSH/SFTP is used
     paramiko = None
 
+import rc_icon
+
 APP_NAME = "Remote Connection Manager"
-APP_VERSION = "2.19.2"
+APP_VERSION = "3.0.0"
 COMPANY = "REGTeches"
 AUTHOR = "Ronald Goodchild"
 FULL_TITLE = f"{COMPANY} {APP_NAME} v{APP_VERSION}  —  Developed by {AUTHOR}"
@@ -2201,9 +2203,9 @@ class HostEditor(ttk.Frame):
 class App:
     def __init__(self, root):
         self.root = root
-        root.title(FULL_TITLE)
+        root.title(FULL_TITLE + "")
         sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
-        root.geometry(f"{min(1440, sw - 40)}x{min(800, sh - 80)}")
+        root.geometry(f"{min(1660, sw - 40)}x{min(860, sh - 80)}")
         root.minsize(900, 520)
         self.q = queue.Queue()
         for problem in check_settings_file():
@@ -2270,6 +2272,10 @@ class App:
         self.theme_var.set(self.theme.name)
         self.dark_var.set(self.theme.dark)
         self.theme_btn.configure(text="🎨 " + self.theme.name)
+        import rc_drives
+        colors = rc_drives.chrome_colors(self.theme)
+        self.menubar.recolor(colors)
+        self.sidebar.recolor(colors)
 
     def live_sessions(self):
         """What would be lost by closing now: (open terminals / stats / file tabs, transfers still running)."""
@@ -2383,6 +2389,26 @@ class App:
             self.palette.close()
             return
         self.palette = rc_tools.QuickConnect(self)
+
+    def open_drives(self):
+        import rc_drives
+        return rc_drives.open_drives(self)
+
+    def open_connected(self):
+        import rc_drives
+        return rc_drives.open_connected(self)
+
+    def open_ftp_drives(self):
+        import rc_ftpdrives
+        return rc_ftpdrives.open_tab(self)
+
+    def mount_drive(self):
+        import rc_ftpdrives
+        return rc_ftpdrives.mount_server(self)
+
+    def map_drives(self):
+        import rc_drives
+        return rc_drives.map_server(self)
 
     def open_tunnels(self):
         import rc_tools
@@ -2548,8 +2574,17 @@ class App:
 
     # layout
     def build(self):
-        self.build_menus()
-        top = ttk.Frame(self.root, padding=(8, 6, 8, 2))
+        import rc_drives
+        menus = self.build_menus()
+        self.menubar = rc_drives.MenuBar(self.root, menus)
+        self.menubar.pack(side="top", fill="x")
+        foot = ttk.Frame(self.root)
+        foot.pack(fill="x", side="bottom")
+        self.sidebar = rc_drives.Sidebar(self.root, self)
+        self.sidebar.pack(side="left", fill="y")
+        body = ttk.Frame(self.root)
+        body.pack(side="left", fill="both", expand=True)
+        top = ttk.Frame(body, padding=(8, 6, 8, 2))
         top.pack(fill="x")
         row1 = ttk.Frame(top)
         row1.pack(fill="x")
@@ -2562,9 +2597,6 @@ class App:
             ttk.Button(row1, text=text, command=cmd).pack(side="left", padx=(0, 4))
         self.theme_btn = ttk.Button(row1, text="🎨 Colors", command=self.flip_dark)
         self.theme_btn.pack(side="right", padx=(8, 0))
-        for text, cmd in (("🔑 Keys", self.open_keys), ("▤ Snippets", self.open_snippets), ("⇄ Tunnels", self.open_tunnels),
-                          ("⌕ Quick  Ctrl+K", self.quick_connect)):
-            ttk.Button(row1, text=text, command=cmd).pack(side="right", padx=(4, 0))
         row2 = ttk.Frame(top)
         row2.pack(fill="x", pady=(6, 4))
         ttk.Label(row2, text="Connect:").pack(side="left")
@@ -2577,9 +2609,13 @@ class App:
             b.configure(command=lambda k=key, b=b: self.press(k, b))
             b.pack(side="left", padx=(6, 0))
             self.buttons[key] = b
-        ttk.Separator(self.root).pack(fill="x")
+        self.map_button = ttk.Button(row3, text="💽 Map drives", style="smb.Conn.TButton", command=self.map_drives)
+        self.map_button.pack(side="left", padx=(6, 0))
+        self.mount_button = ttk.Button(row3, text="📂 Mount drive", style="files.Conn.TButton", command=self.mount_drive)
+        self.mount_button.pack(side="left", padx=(6, 0))
+        ttk.Separator(body).pack(fill="x")
 
-        paned = ttk.PanedWindow(self.root, orient="horizontal")
+        paned = ttk.PanedWindow(body, orient="horizontal")
         paned.pack(fill="both", expand=True)
         left = ttk.Frame(paned, padding=6)
         paned.add(left, weight=1)
@@ -2646,8 +2682,7 @@ class App:
         self.set_buttons(False)
 
         self.status = tk.StringVar()
-        foot = ttk.Frame(self.root)
-        foot.pack(fill="x", side="bottom")
+        self.nb.bind("<<NotebookTabChanged>>", lambda _: self.sidebar.follow(), add="+")
         ttk.Label(foot, textvariable=self.status, anchor="w", relief="sunken").pack(side="left", fill="x", expand=True)
         brand = ttk.Label(foot, text=f"  {COMPANY} RC v{APP_VERSION}  •  Developed by {AUTHOR}  ", relief="sunken",
                           font=("Segoe UI", 9, "bold"), foreground="#d32f2f", cursor="hand2")
@@ -2655,8 +2690,7 @@ class App:
         brand.bind("<Button-1>", lambda _: self.about())
 
     def build_menus(self):
-        bar = tk.Menu(self.root)
-        self.root.configure(menu=bar)
+        bar = tk.Menu(self.root, tearoff=0)
         # File: everything about the server list, plus leaving
         file_m = tk.Menu(bar, tearoff=0)
         file_m.add_command(label="Add server…", accelerator="Ctrl+N", command=self.add_host)
@@ -2765,6 +2799,15 @@ class App:
         help_m.add_command(label=f"ℹ About {COMPANY} RC", command=self.about)
         bar.add_cascade(label="Help", menu=help_m)
         self.root.bind("<Control-n>", lambda _: self.add_host())
+        drives = tk.Menu(bar, tearoff=0)
+        drives.add_command(label="💽 Map drives…", command=self.open_drives)
+        drives.add_command(label="Map the selected server's shares", command=self.map_drives)
+        drives.add_command(label="📂 FTP and SFTP drives…", command=self.open_ftp_drives)
+        drives.add_command(label="Mount the selected server as a drive", command=self.mount_drive)
+        drives.add_command(label="🔗 Connected drives", command=self.open_connected)
+        bar.insert_cascade(2, label="Drives", menu=drives)
+        return [(bar.entrycget(i, "label"), bar.nametowidget(bar.entrycget(i, "menu")))
+                for i in range(bar.index("end") + 1)]
 
     def show_shortcuts(self):
         messagebox.showinfo("Keyboard shortcuts", (
@@ -3558,6 +3601,8 @@ class App:
                 label=self.conn_text(c), command=lambda c=c: self.do(c["action"], c["over"]))
         m.add_cascade(label="More (ping, wake, mail, shares ...)", menu=more)
         m.add_separator()
+        m.add_command(label="📂 Mount as drive (SFTP / FTP)", command=self.mount_drive)
+        m.add_command(label="💽 Map network drives", command=self.map_drives)
         m.add_command(label="📝 Notes…", command=lambda: self.open_notes(h["id"]))
         m.add_command(label="Copy address", command=lambda: (self.root.clipboard_clear(),
                                                              self.root.clipboard_append(h["address"])))
@@ -4050,7 +4095,9 @@ def main():
     sys.excepthook = lambda t, v, tb: log.critical("Unhandled error", exc_info=(t, v, tb))
     threading.excepthook = lambda a: log.error("Unhandled error in thread %s", a.thread.name if a.thread else "?",
                                                exc_info=(a.exc_type, a.exc_value, a.exc_traceback))
+    rc_icon.claim_taskbar_identity()  # before the first window, so the taskbar groups it as RC
     root = tk.Tk()
+    rc_icon.set_icon(root)
     root.report_callback_exception = lambda t, v, tb: log.error("Unhandled UI error", exc_info=(t, v, tb))
     try:
         ttk.Style().theme_use("vista")

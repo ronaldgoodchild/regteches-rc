@@ -20,6 +20,13 @@ FEATURES = [
         "Remote Desktop (RDP)", "VNC screen sharing", "RustDesk (by ID or IP address)", "Web console in your browser",
         "Remote PowerShell", "Telnet terminal", "Serial (COM port) terminal", "Webmail shortcut", "Open network shares in Explorer",
         "Ping", "Wake-on-LAN", "Several connections per server"]),
+    ("💽", "Drive letters", "d02_drives", [
+        "Map Windows network shares", "Choose or auto-pick the drive letter", "Map all of a server's shares at once",
+        "Move a drive to another letter", "Scan a server for shares", "Free space on every drive",
+        "Connected drives page", "Reconnect broken drives", "Asks before disconnecting", "SFTP servers as drives",
+        "FTPS and FTP servers as drives", "Show one server folder as a drive", "SFTP server key check",
+        "Warns before plain FTP", "Waits for unfinished uploads", "Installs rclone and WinFsp on request",
+        "Map a drive from the desktop shortcut", "Disconnect a drive from the desktop shortcut"]),
     ("🗂", "Server list and Overview", "m01_overview", [
         "Add, edit, duplicate and delete servers", "Groups", "Search box", "Favorites", "Recently connected list",
         "Live status dots", "Overview home screen", "Not-answering list", "Default double-click action per server",
@@ -101,7 +108,7 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>REGTeches RC - {{TOTAL}} Features</title>
 <meta name="description" content="All {{TOTAL}} features of REGTeches RC, the free Remote Connection Manager for Windows.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
 <style>
 :root{--bg:#0b1220;--panel:#111b2e;--panel2:#16233b;--line:#243556;--text:#e6edf7;--muted:#9db0cd;--blue:#3b9eff;--blue2:#1f6fd1}
 @media (prefers-color-scheme:light){:root{--bg:#f4f7fc;--panel:#fff;--panel2:#eef3fb;--line:#d4deee;--text:#14213b;--muted:#53627f;--blue:#1a6fd4;--blue2:#0f55a8}}
@@ -148,9 +155,8 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);pad
   <div class="ver">Version {{VERSION}} &middot; Windows &middot; Free and open source (MIT) &middot; Developed by Ronald Goodchild</div>
   <div class="total"><b>{{TOTAL}}</b><span>features in one window</span><small>across {{AREAS}} areas</small></div>
   <div class="btns">
-    <a class="btn" href="https://github.com/ronaldgoodchild/regteches-rc/releases/latest">&#11015; Download</a>
-    <a class="btn ghost" href="index.html">Manual and video</a>
-    <a class="btn ghost" href="https://github.com/ronaldgoodchild/regteches-rc">Source on GitHub</a>
+    <a class="btn" href="index.html">Manual and video</a>
+    <a class="btn ghost" href="index.html#drives">How to map drives</a>
   </div>
 </header>
 <nav>

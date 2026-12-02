@@ -12,6 +12,9 @@ import tempfile
 
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import rc_icon  # noqa: E402
+
 SRC = os.path.abspath(sys.argv[1])
 OUT = os.path.abspath(sys.argv[2])
 W, H = 1280, 720
@@ -43,8 +46,8 @@ def gradient():
 def card(title, sub, small=""):
     img = gradient()
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((W // 2 - 330, 150, W // 2 - 250, 230), 16, fill=(183, 28, 28))
-    d.text((W // 2 - 290, 190), "RC", font=font(44), fill="white", anchor="mm")
+    mark = rc_icon.logo(96)
+    img.paste(mark, (W // 2 - 340, 142), mark)
     d.text((W // 2 - 225, 190), "REGTeches", font=font(40), fill="white", anchor="lm")
     d.text((W // 2, 330), title, font=font(60), fill="white", anchor="mm")
     d.text((W // 2, 410), sub, font=font(30, False), fill=(190, 210, 240), anchor="mm")
@@ -82,13 +85,14 @@ for f in frames:
     shutil.copy(os.path.join(SRC, "frames", f), os.path.join(work, "v%05d.jpg" % n[0]))
     n[0] += 1
 menus = (("menu_file", "File: add, import, back up and organise your servers"), ("menu_connect", "Connect: every way in to the selected server"),
+         ("menu_drives", "Drives: map shares, mount FTP and SFTP, see what is connected"),
          ("menu_session", "Session: split view, workspaces, broadcast, tab control"), ("menu_view", "View: Overview, colour themes and terminal looks"),
          ("menu_tools", "Tools: scan, tunnels, proxies, identities, notes, preferences"), ("menu_help", "Help: this manual, the guide and shortcuts"))
 for name, text in menus:
     p = os.path.join(SRC, name + ".png")
     if os.path.isfile(p):
         add(slide(p, text), 3.5)
-add(card("Free and open source", "MIT licence  ·  Windows", "github.com/ronaldgoodchild/regteches-rc"), 5)
+add(card("Free and open source", "MIT licence  ·  Windows", "Version 3  ·  REGTeches"), 5)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(RATE), "-i", os.path.join(work, "v%05d.jpg"),
                 "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "26", "-preset", "slow", "-movflags", "+faststart", OUT], check=True)

@@ -112,7 +112,8 @@ def snap_frame():
         f = ImageFont.truetype("segoeuib.ttf", 26)
     except OSError:
         f = ImageFont.load_default()
-    d.text((28, VH - 50), caption["text"], fill=(255, 255, 255), font=f)
+    plain = "".join(ch for ch in caption["text"] if ord(ch) < 0x2000).strip()  # no emoji
+    d.text((28, VH - 50), plain, fill=(255, 255, 255), font=f)
     canvas.save(os.path.join(FRAMES, "f%05d.jpg" % frame_no[0]), quality=88)
     frame_no[0] += 1
 
@@ -148,6 +149,7 @@ def clean():
         if isinstance(w, tk.Toplevel):
             w.destroy()
     E.close_extra_tabs()
+    app.status.set("")
     for attr in ("netscan_tab", "localsrv_tab", "notes_tab", "prefs_tab", "identities_tab", "proxies_tab"):
         setattr(app, attr, None)
     play(0.2)
@@ -520,14 +522,140 @@ except Exception as e:
     print("shortcuts skipped:", e)
 clean()
 
-# menus (real key presses, so Windows opens the native menus)
-E.menu_shot(3, "zz_warmup")
+# ─── drives: the pages, every right-click menu and every question RC asks ───
+import rc_drive_engine as engine  # noqa: E402  (faked by demo_env)
+
+caption["text"] = ""
+
+
+def drives_back():
+    E.DRIVES[:] = [dict(m) for m in E.START_DRIVES]
+
+
+def row_menu(tree, iid, shot_name, keys=()):
+    """Right-click a row and take the picture while the menu is open."""
+    tree.see(iid)
+    tree.selection_set(iid)
+    play(0.4)
+
+    def trigger():
+        box = tree.bbox(iid)
+        x, y = 220, box[1] + box[3] // 2
+        tree.event_generate("<Button-3>", x=x, y=y, rootx=tree.winfo_rootx() + x, rooty=tree.winfo_rooty() + y)
+    E.popup_shot(shot_name, trigger, keys)
+
+
+def share_row(tab, ip, share):
+    return next(i for i, row in tab.rows.items() if row[0] == ip and row[1] == share)
+
+
 try:
-    os.remove(os.path.join(OUT, "zz_warmup.png"))
-except OSError:
-    pass
-for idx, nm in enumerate(("file", "connect", "servers", "session", "view", "tools", "help")):
-    E.menu_shot(idx, "menu_" + nm)
+    drives_back()
+    E.pick("docker-host")
+    play(0.5)
+    E.shot("d01_window")
+    play(0.1, "Drives: tick a share and press Map selected, or just right-click it")
+    app.open_drives()
+    play(1.5)
+    tab = app.drives_tab
+    for g in tab.list.get_children():
+        tab.list.item(g, open=True)
+    play(0.6)
+    E.shot("d02_drives")
+    photos = share_row(tab, "10.50.3.10", "photos")
+    row_menu(tab.list, photos, "d03_drive_menu_unmapped")
+    row_menu(tab.list, photos, "d04_drive_letters", ("down", "down", "right"))
+    row_menu(tab.list, share_row(tab, "10.50.3.10", "media"), "d05_drive_menu_mapped")
+    row_menu(tab.list, tab.list.get_children()[0], "d06_server_menu")
+    tab.list.selection_set(photos)
+    tab.letter.set("R:")
+    play(0.6)
+    E.shot("d07_pick_letter")
+    play(0.1, "Choose a letter, press Map selected: the drive is ready")
+    tab.map_selected()
+    play(2.0)
+    E.shot("d08_mapped")
+    tab.list.selection_set(share_row(tab, "10.50.3.10", "media"))
+    E.ask_shot("d09_confirm_disconnect", tab.disconnect_selected)
+    play(0.5)
+    tab.list.selection_set(tab.list.get_children()[0])
+    tab.scan_selected()
+    play(1.5)
+    E.shot("d10_scanned")
+except Exception as e:
+    print("drives:", repr(e))
+clean()
+
+try:
+    drives_back()
+    app.drives_tab = app.connected_tab = None
+    play(0.1, "Connected: everything mapped on this PC")
+    app.open_connected()
+    play(1.5)
+    tab = app.connected_tab
+    E.shot("d11_connected")
+    row_menu(tab.list, "P:", "d12_connected_menu")
+    tab.list.selection_set("M:", "N:")
+    E.ask_shot("d13_confirm_disconnect_two", lambda: tab.disconnect(False))
+except Exception as e:
+    print("connected:", repr(e))
+clean()
+
+try:
+    drives_back()
+    app.drives_tab = app.connected_tab = app.ftp_tab = None
+    play(0.1, "FTP / SFTP: any server's file connection can be a drive letter")
+    app.open_ftp_drives()
+    play(1.5)
+    tab = app.ftp_tab
+    E.shot("d14_ftp")
+    key = {c["name"]: k for k, c in tab.conns.items()}
+    row_menu(tab.list, key["db-prod-01"], "d15_ftp_menu")
+    row_menu(tab.list, key["db-prod-01"], "d16_ftp_letters", ("down", "down", "right"))
+    row_menu(tab.list, key["docker-host"], "d17_ftp_menu_mounted")
+    tab.list.selection_set(key["db-prod-01"])
+    modal_shot("d18_ftp_folder", lambda: tab.choose_folder(tab.conns[key["db-prod-01"]]))
+    play(1.5)
+    tab.list.selection_set(key["web-prod-01 - Old FTP upload"])
+    E.ask_shot("d19_plain_ftp", lambda: tab.mount(tab.conns[key["web-prod-01 - Old FTP upload"]]))
+    prints = "ssh-ed25519  SHA256:ExampleFingerprintOnlyNotARealKey0000000000"
+    E.ask_shot("d20_new_server_key", lambda: messagebox.askyesno(
+        "New server", f"First connection to 10.50.1.20, port 22.\n\n{prints}\n\nTrust this key?", parent=root))
+    engine.missing_tools = lambda: [("rclone", "Rclone.Rclone"), ("WinFsp", "WinFsp.WinFsp")]
+    tab.refresh()
+    play(1.5)
+    E.shot("d21_install_tools")
+    engine.missing_tools = lambda: []
+    tab.refresh()
+    play(1.0)
+except Exception as e:
+    print("ftp:", repr(e))
+clean()
+
+try:
+    E.pick("docker-host")
+    play(0.5)
+    iid = app.tree.selection()[0]
+    app.tree.see(iid)
+    play(0.4)
+
+    def tree_menu():
+        box = app.tree.bbox(iid)
+        x, y = 90, box[1] + box[3] // 2
+        app.tree.event_generate("<Button-3>", x=x, y=y, rootx=app.tree.winfo_rootx() + x,
+                                rooty=app.tree.winfo_rooty() + y)
+    E.popup_shot("d22_server_list_menu", tree_menu)
+except Exception as e:
+    print("server list menu:", repr(e))
+clean()
+
+# menus: RC's coloured bar, opened by its buttons
+E.pick("docker-host")
+play(0.8)
+for label, (button, _menu) in app.menubar.buttons.items():
+    name = "menu_" + "".join(c for c in label.lower() if c.isalpha())
+    E.popup_shot(name, button.invoke)
+    play(0.3)
 
 # themes + about
 for tname in ("Royal Dark", "Neon Purple"):
@@ -550,6 +678,22 @@ caption["text"] = ""
 play(0.5)
 print("pictures:", len([f for f in os.listdir(OUT) if f.endswith(".png")]), "| video frames:", frame_no[0])
 root.destroy()
+
+# the two small windows behind the desktop shortcut, each in a window of its own as in real use
+import drive_pick  # noqa: E402
+
+drives_back()
+for mode, name, row in (("map", "d23_pick_map", "r0"), ("disconnect", "d24_pick_disconnect", "N:")):
+    root = E.root = tk.Tk()
+    E.rc_icon.set_icon(root)
+    picker = drive_pick.Picker(root, engine, mode, ["x"])
+    root.geometry("+200+120")
+    root.attributes("-topmost", True)
+    E.pump(2.0)
+    picker.tree.selection_set(row)
+    E.pump(0.6)
+    E.window_shot(name, root)
+    picker.close()
 
 # ─── 4. the video file ──────────────────────────────────────────────────────
 if RECORDING and frame_no[0]:

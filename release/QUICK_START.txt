@@ -24,8 +24,20 @@ FIRST 5 MINUTES
        Web (teal)     opens the server's web page
   4. Press  Ctrl+K  and start typing a server name for instant search.
 
+DRIVE LETTERS
+  Network share:  Drives (sidebar) > right-click the share >
+                  Map drive, or Map as drive letter.
+  SFTP / FTP:     FTP / SFTP (sidebar) > right-click the server >
+                  Mount drive. Needs rclone and WinFsp (RC offers
+                  to install them).
+  Disconnect:     right-click the drive > Disconnect.
+  All drives:     Connected (sidebar).
+  From the desktop shortcut: right-click it (Windows 11: Show
+                  more options) > Map a drive / Disconnect a drive.
+
 STOP TYPING PASSWORDS: ONE-CLICK KEYS
-  Tools > "Set up keys for all servers"  (or the  Keys  button).
+  Tools > Credentials > "Set up keys for all servers"  (or Keys in
+  the sidebar).
   RC makes one SSH key for this PC and installs it on every server you
   tick. You type each password once. After that RC logs in with the
   key. The key never expires.
