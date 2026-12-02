@@ -50,13 +50,21 @@ except ImportError:  # shown as a friendly message when SSH/SFTP is used
 import rc_icon
 
 APP_NAME = "Remote Connection Manager"
-APP_VERSION = "3.0.0"
+APP_VERSION = "3.1.0"
 COMPANY = "REGTeches"
 AUTHOR = "Ronald Goodchild"
 FULL_TITLE = f"{COMPANY} {APP_NAME} v{APP_VERSION}  —  Developed by {AUTHOR}"
 if os.environ.get("RC_DATA_DIR"):  # demo / portable override: keep servers, settings and keys in this folder
     APP_DIR = os.path.abspath(os.environ["RC_DATA_DIR"])
     os.makedirs(APP_DIR, exist_ok=True)
+elif getattr(sys, "frozen", False) and os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "rc_data_dir.txt")):
+    # an installed copy: the Setup program wrote the data folder's path next to RC.exe, so updates never touch your servers
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "rc_data_dir.txt"), encoding="utf-8-sig") as _f:
+            APP_DIR = os.path.abspath(os.path.expandvars(_f.read().strip()))
+        os.makedirs(APP_DIR, exist_ok=True)
+    except OSError:
+        APP_DIR = os.path.dirname(os.path.abspath(sys.executable))
 elif getattr(sys, "frozen", False):  # the .exe: data files live next to it
     APP_DIR = os.path.dirname(os.path.abspath(sys.executable))
 else:
@@ -4090,7 +4098,30 @@ class App:
         threading.Thread(target=work, daemon=True).start()
 
 
-def main():
+START_LOCAL_DIR = None   # set by  RC.exe --local-dir <folder>  ("Open in RC" in Explorer): the next Files tab starts there
+
+
+def parse_args(argv):
+    """Command line:  --drive-pick map|disconnect  (the small drive windows)  or  --local-dir <folder>.
+    Returns (mode, value); mode is None for a normal start. A folder that does not exist is ignored."""
+    args = list(argv)
+    if len(args) >= 2 and args[0] == "--drive-pick" and args[1] in ("map", "disconnect"):
+        return "drive-pick", args[1]
+    if len(args) >= 2 and args[0] == "--local-dir":
+        folder = os.path.abspath(args[1].strip('"'))
+        return ("local-dir", folder) if os.path.isdir(folder) else (None, None)
+    return None, None
+
+
+def main(argv=None):
+    global START_LOCAL_DIR
+    mode, value = parse_args(sys.argv[1:] if argv is None else argv)
+    if mode == "drive-pick":
+        import rc_drivepick
+        rc_drivepick.main([value])
+        return
+    if mode == "local-dir":
+        START_LOCAL_DIR = value
     setup_logging()
     sys.excepthook = lambda t, v, tb: log.critical("Unhandled error", exc_info=(t, v, tb))
     threading.excepthook = lambda a: log.error("Unhandled error in thread %s", a.thread.name if a.thread else "?",
@@ -4104,6 +4135,11 @@ def main():
     except tk.TclError:
         pass
     app = App(root)
+    if START_LOCAL_DIR:
+        log.info("Opened from Explorer with the folder %s", START_LOCAL_DIR)
+        root.after(700, lambda: messagebox.showinfo(
+            APP_NAME, f"Folder: {START_LOCAL_DIR}\n\nPick a server and click Files. The left side of the file manager "
+                      "starts in this folder.", parent=root))
     missing = [p for p in check_dependencies() if p.startswith(("paramiko", "pyte"))]
     if missing:
         root.after(500, lambda: messagebox.showwarning(APP_NAME, "\n\n".join(missing), parent=root))

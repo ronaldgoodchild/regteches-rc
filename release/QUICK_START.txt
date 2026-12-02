@@ -14,6 +14,10 @@ START IT
   Nothing to install. Your servers are saved next to RC.exe, so the
   whole folder can be copied or moved to another PC.
 
+  Installed it with REGTeches_RC_Setup instead? Start it from the Start Menu.
+  Your servers are kept in the data folder you chose in Setup (default
+  %APPDATA%\REGTeches\RC), apart from the program, so updates never touch them.
+
 FIRST 5 MINUTES
   1. Click  + Add  and type a name and the server's IP or DNS name.
   2. Pick it from the Server list on the left.

@@ -57,7 +57,7 @@ cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile
        "--name", "RC", "--icon", ico, "--version-file", version_txt,
        "--distpath", os.path.join(WORK, "dist"), "--workpath", os.path.join(WORK, "work"), "--specpath", WORK,
        "--paths", SRC, "--add-data", ico + os.pathsep + ".",
-       "--hidden-import", "rc_tools", "--hidden-import", "rc_icon", "--hidden-import", "rc_files", "--hidden-import", "rc_theme",
+       "--hidden-import", "rc_tools", "--hidden-import", "rc_icon", "--hidden-import", "rc_drivepick", "--hidden-import", "drive_pick", "--hidden-import", "rc_files", "--hidden-import", "rc_theme",
        "--hidden-import", "rc_terminal", "--hidden-import", "rc_monitor", "--hidden-import", "rc_identity", "--hidden-import", "rc_quick", "--hidden-import", "rc_transport", "--hidden-import", "rc_backup", "--hidden-import", "rc_netscan", "--hidden-import", "rc_localsrv", "--hidden-import", "rc_import", "--hidden-import", "rc_record", "--hidden-import", "rc_notes", "--hidden-import", "rc_glances", "--hidden-import", "rc_zmodem", "--hidden-import", "rc_prefs", "--hidden-import", "rc_sync", "--hidden-import", "rc_firewall", "--hidden-import", "rc_capture", "--hidden-import", "rc_totp", "--hidden-import", "rc_schemes", "--hidden-import", "rc_suggest", "--hidden-import", "rc_docker", "--hidden-import", "rc_cloud", "--hidden-import", "rc_hardware", "--hidden-import", "serial", "--hidden-import", "serial.tools.list_ports", "--hidden-import", "serial.tools.list_ports_windows", "--hidden-import", "pyte", "--hidden-import", "wcwidth",
        "--hidden-import", "paramiko", "--hidden-import", "cryptography", "--hidden-import", "PIL",
        os.path.join(SRC, "rc_manager.py")]
@@ -124,4 +124,21 @@ with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             z.write(full, os.path.join(NAME, os.path.relpath(full, PKG)))
 print("\nBuilt:", PKG)
 print("Zip:  ", ZIP, f"({os.path.getsize(ZIP) / 1e6:.1f} MB)")
+
+# ─── Setup program (Inno Setup 6: winget install JRSoftware.InnoSetup) ──────
+SETUP = os.path.join(HERE, f"REGTeches_RC_Setup_{VER}.exe")
+iscc = next((p for p in (shutil.which("ISCC.exe"),
+                         os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Inno Setup 6", "ISCC.exe"),
+                         r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe", r"C:\Program Files\Inno Setup 6\ISCC.exe")
+             if p and os.path.isfile(p)), None)
+if iscc:
+    art = os.path.join(WORK, "installer_art")
+    subprocess.run([sys.executable, os.path.join(HERE, "installer", "make_installer_art.py"), art], check=True)
+    if os.path.isfile(SETUP):
+        os.remove(SETUP)
+    subprocess.run([iscc, "/Qp", f"/DMyVersion={VER}", f"/DPkgDir={PKG}", f"/DArtDir={art}", f"/DOutDir={HERE}",
+                    os.path.join(HERE, "installer", "RC.iss")], check=True)
+    print("Setup:", SETUP, f"({os.path.getsize(SETUP) / 1e6:.1f} MB)")
+else:
+    print("Setup program NOT built: install Inno Setup 6 (winget install JRSoftware.InnoSetup) and run again")
 shutil.rmtree(os.path.join(HERE, "_tmp_data"), ignore_errors=True)

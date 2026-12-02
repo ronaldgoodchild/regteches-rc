@@ -26,7 +26,8 @@ FEATURES = [
         "Connected drives page", "Reconnect broken drives", "Asks before disconnecting", "SFTP servers as drives",
         "FTPS and FTP servers as drives", "Show one server folder as a drive", "SFTP server key check",
         "Warns before plain FTP", "Waits for unfinished uploads", "Installs rclone and WinFsp on request",
-        "Map a drive from the desktop shortcut", "Disconnect a drive from the desktop shortcut"]),
+        "Map a drive from the desktop shortcut", "Disconnect a drive from the desktop shortcut",
+        "Right-click a folder: Open in RC"]),
     ("🗂", "Server list and Overview", "m01_overview", [
         "Add, edit, duplicate and delete servers", "Groups", "Search box", "Favorites", "Recently connected list",
         "Live status dots", "Overview home screen", "Not-answering list", "Default double-click action per server",
@@ -77,7 +78,7 @@ FEATURES = [
         "Import from Devolutions RDM", "Import from CSV or text"]),
     ("🎨", "Look, help and upkeep", "m23_theme_neon_purple", [
         "Seven colour themes", "Interface size 80% to 200%", "Preferences page", "Web manual with video", "Built-in quick start guide",
-        "Activity log with slow-step timing", "Damaged settings are set aside, not overwritten", "Portable: no installer needed",
+        "Activity log with slow-step timing", "Damaged settings are set aside, not overwritten", "Portable zip or a Setup program with Start Menu", "Data folder kept apart from the program",
         "Free and open source (MIT)"]),
 ]
 

@@ -15,9 +15,12 @@ import rc_icon
 def main(argv):
     if argv not in (["map"], ["disconnect"]):
         sys.exit(__doc__)
-    app = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rc_manager.py")
+    if getattr(sys, "frozen", False):               # the installed RC.exe starts itself
+        app_command = [sys.executable]
+    else:
+        app_command = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "rc_manager.py")]
     rc_icon.claim_taskbar_identity()
-    drive_pick.show(engine, argv[0], rc_icon.ICON_FILE, [sys.executable, app])
+    drive_pick.show(engine, argv[0], rc_icon.ICON_FILE, app_command)
 
 
 if __name__ == "__main__":

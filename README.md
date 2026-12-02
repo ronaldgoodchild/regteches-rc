@@ -1,10 +1,10 @@
-# REGTeches RC - Remote Connection Manager  v3.0.0
+# REGTeches RC - Remote Connection Manager  v3.1.0
 
 *Developed by Ronald Goodchild - REGTeches, Jacksonville FL*
 
 ![RC version 3](docs/assets/d01_window.png)
 
-**Version 3 adds drive letters to RC**: map network shares and mount SFTP / FTPS / FTP servers as drives, with a sidebar and a coloured menu bar around the same RC you know. Download it from the [Releases page](https://github.com/ronaldgoodchild/regteches-rc/releases/latest), unzip, and run `RC.exe` (or run from source with `python rc_manager.py`).
+**Version 3 adds drive letters to RC**: map network shares and mount SFTP / FTPS / FTP servers as drives, with a sidebar and a coloured menu bar around the same RC you know. Download **`REGTeches_RC_Setup_3.1.0.exe`** from the [Releases page](https://github.com/ronaldgoodchild/regteches-rc/releases/latest) for a normal installer (Start Menu, optional desktop icon, right-click menus, clean uninstall; no administrator rights needed), or take the portable zip: unzip and run `RC.exe`. You can also run from source with `python rc_manager.py`.
 
 ## Drive letters (new in version 3)
 

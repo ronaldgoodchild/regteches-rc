@@ -598,7 +598,9 @@ class FilesTab(ttk.Frame):
             w.bind("<F2>", lambda e: self.rename())
             w.bind("<F7>", lambda e: self.mkdir())
             w.bind("<F8>", lambda e: self.delete())
-        self.local.cd(self.local.backend.home())
+        start = getattr(core, "START_LOCAL_DIR", None)   # "Open in RC" from Explorer: the first Files tab starts in that folder
+        core.START_LOCAL_DIR = None
+        self.local.cd(start if start and os.path.isdir(start) else self.local.backend.home())
         threading.Thread(target=self.connect, daemon=True).start()
 
     # connection
