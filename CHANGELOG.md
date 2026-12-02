@@ -3,6 +3,17 @@
 Newest first. The version number lives in one place, `APP_VERSION` in `rc_manager.py`; the window title, status bar,
 About box, guide page, log file, `RC.exe` file properties and the release file names all follow it.
 
+## 3.1.0
+
+**New**
+- **Setup program** (`REGTeches_RC_Setup_3.1.0.exe`): a wizard that installs RC for the current user (no administrator
+  rights needed; all users is offered), asks where to keep your servers, logins and settings, adds a Start Menu folder
+  and an optional desktop shortcut, and uninstalls cleanly from Windows Settings (your data folder is kept).
+- **Right-click menus** added by Setup: *Map a drive...* and *Disconnect a drive...* on the RC shortcuts, and
+  *Open in REGTeches RC* on any folder (the file manager's left side starts there).
+- `RC.exe --drive-pick map|disconnect` and `RC.exe --local-dir <folder>` command line options.
+- An installed RC reads `rc_data_dir.txt` next to `RC.exe` to find its data folder, so updating never touches your servers.
+
 ## 3.0.0
 
 **New**
