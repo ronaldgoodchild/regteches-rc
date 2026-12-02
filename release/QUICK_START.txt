@@ -14,7 +14,9 @@ START IT
   Nothing to install. Your servers are saved next to RC.exe, so the
   whole folder can be copied or moved to another PC.
 
-  Installed it with REGTeches_RC_Setup instead? Start it from the Start Menu.
+  Installed it with REGTeches_RC_Setup instead? Start it from the Start Menu
+  (under R in All apps). Windows can take a minute, or a sign-out, to show a
+  new Start Menu folder; the desktop shortcut works straight away.
   Your servers are kept in the data folder you chose in Setup (default
   %APPDATA%\REGTeches\RC), apart from the program, so updates never touch them.
 
