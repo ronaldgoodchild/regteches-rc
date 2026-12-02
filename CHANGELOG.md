@@ -3,6 +3,19 @@
 Newest first. The version number lives in one place, `APP_VERSION` in `rc_manager.py`; the window title, status bar,
 About box, guide page, log file, `RC.exe` file properties and the release file names all follow it.
 
+## 3.0.0
+
+**New**
+- Drive mapping from Quick Drive Mapper inside RC: a Drives page and a Connected page, and a **Map drives** button.
+- Right-click a share or drive to map it, choose its letter, open, reconnect or disconnect it.
+- A sidebar and a coloured menu bar.
+- A REGTeches icon for the window, the taskbar and the EXE.
+- Manual, features page, README and quick start rewritten for version 3, with new pictures and demo video.
+- Right-click the desktop shortcut for **Map a drive…** and **Disconnect a drive…** (small windows that work
+  without opening RC; on Windows 11 under Show more options).
+- **FTP / SFTP drives:** mount any server's SFTP, FTPS or FTP connection as a drive letter, using the login RC
+  already has (needs rclone and WinFsp).
+
 ## 2.19.2
 
 **New**

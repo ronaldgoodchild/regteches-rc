@@ -1,25 +1,31 @@
-# REGTeches RC - Remote Connection Manager  v2.19.2
+# REGTeches RC - Remote Connection Manager  v3.0.0
 
 *Developed by Ronald Goodchild - REGTeches, Jacksonville FL*
 
-![REGTeches RC - Remote Connection Manager](screenshots/00_hero_facebook.png)
+![RC version 3](docs/assets/d01_window.png)
 
-**A free, portable Windows alternative to juggling PuTTY, WinSCP and Remote Desktop**, for home labbers, IT technicians and small-business admins. SSH terminal, file manager, Remote Desktop, VNC, RustDesk, tunnels and live server status in one window. No installer. Open source (MIT).
+**Version 3 adds drive letters to RC**: map network shares and mount SFTP / FTPS / FTP servers as drives, with a sidebar and a coloured menu bar around the same RC you know. Download it from the [Releases page](https://github.com/ronaldgoodchild/regteches-rc/releases/latest), unzip, and run `RC.exe` (or run from source with `python rc_manager.py`).
 
-[![RC tour](screenshots/RC_tour.gif)](https://ronaldgoodchild.github.io/regteches-rc/#video)
+## Drive letters (new in version 3)
 
-**[▶ Watch the video](https://ronaldgoodchild.github.io/regteches-rc/#video)**  ·  **[⬇ Download the latest zip](https://github.com/ronaldgoodchild/regteches-rc/releases/latest)**  ·  **[✨ See all features](https://ronaldgoodchild.github.io/regteches-rc/features.html)**
+| To | Do this |
+|---|---|
+| Map a network share | **Drives** in the sidebar, right-click the share, **Map drive** or **Map as drive letter** |
+| Map every share of a server | Right-click the server's name, **Map all shares on this server** |
+| Mount SFTP / FTPS / FTP | **FTP / SFTP** in the sidebar, right-click the server, **Mount drive** (needs rclone and WinFsp; RC offers to install them) |
+| Disconnect | Right-click the drive, **Disconnect**, answer Yes |
+| See everything mapped | **Connected** in the sidebar |
+| Without opening RC | Right-click the RC desktop shortcut (Windows 11: **Show more options**), **Map a drive…** or **Disconnect a drive…** (only on a PC where the shortcut menu was added) |
 
-One window for every server you connect to (IP address or DNS name). Add and delete
-servers by mouse, group them, search them, and click the way in you want.
+![The Drives page](docs/assets/d02_drives.png)
+![The FTP / SFTP page](docs/assets/d14_ftp.png)
+![The Map a drive window](docs/assets/d23_pick_map.png)
 
-**Help > Quick start guide** shows this whole guide as a formatted web page in your browser (contents list on the left).
+Full steps with pictures: [the manual's Drive letters chapter](docs/index.html#drives).
 
 **New here? Read the manual:** [docs/index.html](docs/index.html) (also **Help > Manual (web page)** in the program) is a web page with pictures of every screen, a video, and a step-by-step guide to each menu.
 
-**Install with Scoop:** `scoop bucket add regteches https://github.com/ronaldgoodchild/scoop-regteches` then `scoop install rc` (updates with `scoop update rc`; your servers are kept between updates).
-
-**Start it:** double-click `RC.bat` (or `python rc_manager.py`). The program is `rc_manager.py` plus `rc_terminal.py` (the SSH terminal), `rc_files.py` (file manager), `rc_monitor.py` (live stats), `rc_identity.py` (identities and proxies), `rc_quick.py` (quick commands, history, login scripts), `rc_transport.py` (Telnet and Serial), `rc_backup.py` (backup), `rc_netscan.py` (network scan), `rc_localsrv.py` (TFTP/HTTP servers), `rc_import.py` (MobaXterm/Xshell import), `rc_record.py` (recording), `rc_notes.py` (notes), `rc_glances.py` (Glances), `rc_zmodem.py` (Zmodem), `rc_prefs.py` (preferences and remembered tabs), `rc_sync.py` (folder sync), `rc_firewall.py` (firewall rules), `rc_capture.py` (packet capture), `rc_totp.py` (authenticator codes), `rc_schemes.py` (colour scheme import), `rc_suggest.py` (command suggestions), `rc_docker.py` (Docker page), `rc_cloud.py` (WebDAV and S3), `rc_hardware.py` (hardware and IPMI pages), `rc_tools.py` (palette, tunnels, snippets, key setup, trusted keys) and `rc_theme.py` - keep the twenty-seven together. (Serial also needs `pyserial`, in `requirements.txt`.) First time only: `pip install -r requirements.txt` (paramiko for SSH, pyte for the terminal).
+**Start it:** double-click `RC.bat` (or `python rc_manager.py`). The program is `rc_manager.py` plus `rc_terminal.py` (the SSH terminal), `rc_files.py` (file manager), `rc_monitor.py` (live stats), `rc_identity.py` (identities and proxies), `rc_quick.py` (quick commands, history, login scripts), `rc_transport.py` (Telnet and Serial), `rc_backup.py` (backup), `rc_netscan.py` (network scan), `rc_localsrv.py` (TFTP/HTTP servers), `rc_import.py` (MobaXterm/Xshell import), `rc_record.py` (recording), `rc_notes.py` (notes), `rc_glances.py` (Glances), `rc_zmodem.py` (Zmodem), `rc_prefs.py` (preferences and remembered tabs), `rc_sync.py` (folder sync), `rc_firewall.py` (firewall rules), `rc_capture.py` (packet capture), `rc_totp.py` (authenticator codes), `rc_schemes.py` (colour scheme import), `rc_suggest.py` (command suggestions), `rc_docker.py` (Docker page), `rc_cloud.py` (WebDAV and S3), `rc_hardware.py` (hardware and IPMI pages), `rc_tools.py` (palette, tunnels, snippets, key setup, trusted keys), `rc_theme.py`, and for version 3 `rc_drives.py` (sidebar, menu bar, drive pages), `rc_ftpdrives.py` (FTP / SFTP drives), `rc_drive_engine.py` (mapping), `drive_pick.py` and `rc_drivepick.py` (the desktop shortcut's windows) and `rc_icon.py` with `rc.ico` - keep them all together. (Serial also needs `pyserial`, in `requirements.txt`.) First time only: `pip install -r requirements.txt` (paramiko for SSH, pyte for the terminal).
 
 ## What's new since 2.0
 
@@ -38,55 +44,55 @@ RC has grown a lot since 2.0. In short (the full list, version by version, is in
 
 **The Overview** - live status dots, favorites and recently used servers.
 
-![The Overview with live status dots](screenshots/01_home.png)
+![The Overview with live status dots](docs/assets/m01_overview.png)
 
 **Every way in, one click** - SSH, Files, Remote Desktop, VNC, RustDesk, Web and more, per server.
 
-![A server's connections](screenshots/03_docker_host_connections.png)
+![A server's connections](docs/assets/m02_server_buttons.png)
 
 **A real SSH terminal** - full-screen programs, colours, scrollback, auto-reconnect.
 
-![The SSH terminal](screenshots/04_ssh_terminal.png)
+![The SSH terminal](docs/assets/m04_ssh_terminal.png)
 
 **Drag-and-drop file manager** - SFTP, FTP and FTPS.
 
-![The file manager](screenshots/05_file_manager.png)
+![The file manager](docs/assets/m07_file_manager.png)
 
 **Split view and broadcast** - up to 9 terminals in one tab.
 
-![Split view and broadcast](screenshots/15_split_view.png)
+![Split view and broadcast](docs/assets/m06_broadcast.png)
 
 **Live stats** - CPU, memory, network, processes and more.
 
-![Live stats](screenshots/16_stats.png)
+![Live stats](docs/assets/m08_stats.png)
 
 **Docker** - containers with start, stop, restart and logs.
 
-![Docker](screenshots/17_docker.png)
+![Docker](docs/assets/m08b_docker.png)
 
 **Hardware** - temperatures, fans and disk health.
 
-![Hardware](screenshots/18_hardware.png)
+![Hardware](docs/assets/m08c_hardware.png)
 
 **Firewall** - ufw and firewalld rules, with lock-out warnings.
 
-![Firewall](screenshots/19_firewall.png)
+![Firewall](docs/assets/m08e_firewall.png)
 
 **Packet capture** - live tcpdump, or save a .pcap.
 
-![Packet capture](screenshots/20_capture.png)
+![Packet capture](docs/assets/m08f_capture.png)
 
 **Network scan** - find machines and open ports.
 
-![Network scan](screenshots/21_network_scan.png)
+![Network scan](docs/assets/m09_network_scan.png)
 
 **Folder sync** - keep your PCs the same.
 
-![Folder sync](screenshots/22_folder_sync.png)
+![Folder sync](docs/assets/m21b_folder_sync.png)
 
 **Seven colour themes** - pick one with the Colors button.
 
-![Colour themes](screenshots/13_theme_gallery.png)
+![Colour themes](docs/assets/m23_theme_royal_dark.png)
 
 ## What each button does
 
@@ -103,6 +109,8 @@ RC has grown a lot since 2.0. In short (the full list, version by version, is in
 | Ping | Four pings, result in a popup (the time it took is logged) |
 | ⏻ Wake | Sends a Wake-on-LAN packet to switch the machine on (needs its MAC address, see *Wake-on-LAN*) |
 | ✔ Check this server | Looks the name up in DNS and tests each service: SSH and FTP must answer like SSH/FTP, Remote Desktop port open, web page responds |
+| 💽 Map drives | Shows the selected server's Windows shares, ready to map to drive letters |
+| 📂 Mount drive | Gives the server's SFTP / FTP connection a drive letter |
 
 **Pick a server** from the Server drop-down at the top (or the list on the left, or the **Servers** menu: group > server > how to connect), then click a Connect button along the top. Add/Edit open as a tab inside the window, not a popup.
 
@@ -114,11 +122,11 @@ Close a session tab with right-click > Close tab, middle-click, or Ctrl+W.
 Seven themes: **Sky Blue** (default), **Sunset**, **Mint Fresh**, **Royal Dark**, **Neon Purple**, **Classic Dark** and
 **Classic Light** (plain Windows look). Click the 🎨 button at the top right to cycle through them, or pick one under
 View > Color theme. The choice is remembered in `settings.json`. Tabs, buttons and headings are bold with high-contrast
-text. The SSH terminal keeps its own dark colours in every theme. The Windows menu bar along the very top can't be recoloured.
+text. The SSH terminal keeps its own dark colours in every theme. The menu bar and sidebar follow the theme.
 
-## Keys for the whole lab (Keys button)
+## Keys for the whole lab (Keys in the sidebar)
 
-Tools > Credentials > **Set up keys for all servers** (or the 🔑 Keys button) creates one ed25519 key for *this* PC - no passphrase, no
+Tools > Credentials > **Set up keys for all servers** (or **🔑 Keys** in the sidebar) creates one ed25519 key for *this* PC - no passphrase, no
 expiry - and installs it on every server you tick. Type each server's username/password once; RC installs the public key
 (Linux, Synology, routers with Dropbear, Windows OpenSSH), tests a key-only login, and remembers the key for that server.
 Servers that already accept the key are skipped. Using a second PC (for example over a VPN)? Run the Keys tab there too:
@@ -131,7 +139,7 @@ running until stopped on the Tunnels tab or RC is closed.
 
 ## Quick connect (Ctrl+K)
 
-Press **Ctrl+K** (or the Quick connect button), type a few letters - `plex ssh`, `nas web`, `tunnel` - and press
+Press **Ctrl+K** (or **Quick connect** in the sidebar), type a few letters - `plex ssh`, `nas web`, `tunnel` - and press
 Enter. It searches every server and every connection (including extras), your tunnels and snippets, and a few
 commands. Up/Down to choose, Esc to close.
 
@@ -172,14 +180,14 @@ On a server's Edit tab, **🔐 Set up key login**: RC makes an SSH key (or uses 
 server, proves it works with the key alone, and offers to forget the saved password. Works for Linux/Unix/NAS and
 for Windows OpenSSH (including administrator accounts). Keys live in `~/.ssh` (`rc_<server>` by default).
 
-## SSH tunnels (Tools > Network > SSH tunnels, or the Tunnels button)
+## SSH tunnels (Tools > Network > SSH tunnels, or Tunnels in the sidebar)
 
 Local (a port on this PC reaches a service behind the server), Remote (a port on the server reaches something here)
 and Dynamic (a SOCKS5 proxy). Start/stop with one click, status per tunnel, **Open in browser** for local ones.
 They use the server's saved login or key and stop when you close RC. Example: Local, listen 8081, destination
 `10.0.0.20:5000` through your Linux box, then open `http://127.0.0.1:8081`.
 
-## Snippets (Tools > Snippets, or the Snippets button)
+## Snippets (Tools > Snippets, or Snippets in the sidebar)
 
 Saved commands. **Run on any servers you pick** (or a whole group): RC connects to each with its saved login/key
 and shows the result per server. In an SSH terminal tab the **Snippets** menu types one into the session. The SSH

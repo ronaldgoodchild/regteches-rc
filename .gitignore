@@ -38,3 +38,6 @@ sync.json
 schemes.json
 sync_state.json
 *.rcsync
+
+# prototype: drive data (your own servers)
+drives/

@@ -32,6 +32,63 @@ import rc_manager as core
 import rc_files
 import rc_theme
 import rc_tools
+import rc_drive_engine as engine
+import rc_drives
+import rc_ftpdrives
+import rc_icon
+
+# ─── fake drives: nothing real is read, mapped or contacted ─────────────────
+# (the engine is pointed at the demo folder, never at the real drive data or vault)
+rc_drives.use_prototype_folders(os.path.join(DEMO, "drives"), os.path.join(DEMO, "drives_private"))
+engine.save_servers({"nas-main": {"ip": "10.50.3.10", "shares": ["media", "backup", "photos", "home"]},
+                     "office-pc": {"ip": "10.50.4.21", "shares": ["Documents", "Shared"]},
+                     "web-prod-01": {"ip": "10.50.1.10", "shares": ["www"]}})
+_TB = 1024 ** 4
+START_DRIVES = [
+    {"letter": "M:", "remote": r"\\10.50.3.10\media", "status": "OK"},
+    {"letter": "N:", "remote": r"\\10.50.3.10\backup", "status": "OK"},
+    {"letter": "P:", "remote": r"\\10.50.4.21\Shared", "status": "Disconnected"},
+    {"letter": "S:", "remote": "sftp://ops@10.50.2.20:22/", "status": "OK", "kind": "remote", "name": "docker-host"},
+]
+DRIVES = [dict(m) for m in START_DRIVES]
+engine.get_current_mappings = lambda: [dict(m) for m in DRIVES]
+engine.used_drive_letters = lambda mappings=(): {"C:", "D:"} | {m["letter"] for m in DRIVES}
+engine.drive_space = lambda letter, timeout=8: ((5 if letter == "M:" else 2) * _TB, 12 * _TB)
+engine.read_label = lambda remote: None
+engine.apply_labels = lambda *a: 0
+engine.write_history = lambda text: None
+engine.notify_explorer = lambda: None
+engine.open_drive = lambda letter: None
+engine.server_online = lambda *a, **k: True
+engine.load_mounts = lambda: {}
+engine.missing_tools = lambda: []
+engine.scan_shares = lambda ip, *a, **k: (["media", "backup", "photos", "home", "downloads"], None)
+
+
+def _unmap(letter, force=False):
+    DRIVES[:] = [m for m in DRIVES if m["letter"] != letter]
+    return True, f"{letter} disconnected"
+
+
+def _map(selected, vault, log, skip_connected=False):
+    results = []
+    for ip, share, wanted in selected:
+        used = engine.used_drive_letters()
+        letter = wanted if wanted != engine.AUTO_LETTER else next(
+            x for x in engine.DRIVE_LETTERS_AVAILABLE[2:] if x not in used)
+        remote = fr"\\{ip}\{share}"
+        DRIVES[:] = [m for m in DRIVES if m["remote"] != remote]
+        DRIVES.append({"letter": letter, "remote": remote, "status": "OK"})
+        results.append(engine.make_result(share, remote, letter, "verified"))
+    return results
+
+
+engine.unmap_drive = _unmap
+engine.map_selected_shares = _map
+
+import rc_netscan  # noqa: E402
+
+rc_netscan.local_subnet = lambda: "10.50.0.0/16"  # never show this PC's own network
 
 # ─── fake PC folder (neutral path, no real user name) ───────────────────────
 LOCAL = r"C:\RC_Demo\Projects"
@@ -144,6 +201,7 @@ core.check_host_status = fake_status
 
 # ─── start the real app ─────────────────────────────────────────────────────
 root = tk.Tk()
+rc_icon.set_icon(root)
 try:
     ttk.Style().theme_use("vista")
 except tk.TclError:
@@ -253,3 +311,77 @@ def menu_shot(index, name, tour=0.0):
     print("saved", name)
 
 
+from tkinter import messagebox as _messagebox  # noqa: E402
+
+real_askyesno = _messagebox.askyesno  # kept before the capture script silences message boxes
+_VK = {"down": 0x28, "right": 0x27, "esc": 0x1B, "n": 0x4E}
+
+
+def _key(name):
+    ctypes.windll.user32.keybd_event(_VK[name], 0, 0, 0)
+    ctypes.windll.user32.keybd_event(_VK[name], 0, 2, 0)
+
+
+def _while_blocked(name, trigger, keys, close, dialog=False):
+    """Call trigger() (which blocks while a menu or question is up); a thread takes the picture and closes it."""
+    import threading
+    path = os.path.join(OUT, name + ".png")
+    root.lift()
+    root.focus_force()
+    ctypes.windll.user32.SetForegroundWindow(ctypes.windll.user32.GetParent(root.winfo_id()))
+    pump(0.4)
+    left, top, right, bottom = win_box()  # Tk may only be used from this thread, so measure first
+    taken = threading.Event()
+
+    def worker():
+        time.sleep(1.0)
+        for k in keys:
+            _key(k)
+            time.sleep(0.3)
+        time.sleep(0.6)
+        box = (left, top + 5, right, bottom)
+        if dialog:  # just the question box, which Windows may put partly outside the program's window
+            import ctypes.wintypes as wt
+            rect = wt.RECT()
+            hwnd = ctypes.windll.user32.GetForegroundWindow()
+            ctypes.windll.dwmapi.DwmGetWindowAttribute(wt.HWND(hwnd), 9, ctypes.byref(rect), ctypes.sizeof(rect))
+            box = (rect.left, rect.top, rect.right, rect.bottom)
+        ImageGrab.grab(bbox=box, all_screens=True).convert("RGB").save(path)
+        for k in close:
+            _key(k)
+            time.sleep(0.25)
+        taken.set()
+
+    threading.Thread(target=worker, daemon=True).start()
+    trigger()
+    end = time.time() + 8
+    while time.time() < end and not taken.is_set():
+        root.update()
+        time.sleep(0.03)
+    pump(0.4)
+    print("saved", name)
+
+
+def popup_shot(name, trigger, keys=()):
+    _while_blocked(name, trigger, keys, ("esc", "esc"))
+
+
+def ask_shot(name, trigger):
+    """A real Yes / No question, answered No after the picture."""
+    quiet = _messagebox.askyesno
+    _messagebox.askyesno = real_askyesno
+    try:
+        _while_blocked(name, trigger, (), ("n",), dialog=True)
+    finally:
+        _messagebox.askyesno = quiet
+
+
+def window_shot(name, window):
+    import ctypes.wintypes as wt
+    pump(0.4)
+    rect = wt.RECT()
+    hwnd = ctypes.windll.user32.GetParent(window.winfo_id())
+    ctypes.windll.dwmapi.DwmGetWindowAttribute(hwnd, 9, ctypes.byref(rect), ctypes.sizeof(rect))
+    ImageGrab.grab(bbox=(rect.left, rect.top, rect.right, rect.bottom), all_screens=True).convert("RGB").save(
+        os.path.join(OUT, name + ".png"))
+    print("saved", name)
