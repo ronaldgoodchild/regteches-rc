@@ -50,7 +50,7 @@ except ImportError:  # shown as a friendly message when SSH/SFTP is used
 import rc_icon
 
 APP_NAME = "Remote Connection Manager"
-APP_VERSION = "3.1.0"
+APP_VERSION = "3.1.1"
 COMPANY = "REGTeches"
 AUTHOR = "Ronald Goodchild"
 FULL_TITLE = f"{COMPANY} {APP_NAME} v{APP_VERSION}  —  Developed by {AUTHOR}"
