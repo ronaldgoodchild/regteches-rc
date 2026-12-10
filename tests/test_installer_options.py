@@ -8,6 +8,9 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
+# rc_manager picks its data folder once, at its first import. This module is often the first to import it (it sorts
+# first in discover), so without this every later test would read and write the real hosts.json next to rc_manager.py.
+os.environ.setdefault("RC_DATA_DIR", tempfile.mkdtemp(prefix="rc_installer_test_"))
 import rc_manager  # noqa: E402
 
 
