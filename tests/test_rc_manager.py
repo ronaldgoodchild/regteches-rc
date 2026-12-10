@@ -200,6 +200,16 @@ class ConfigTests(TempData):
         self.write(rc.HOSTS_FILE, json.dumps({"hosts": [{"name": "nope"}, "junk", {"address": "ok.lan"}]}))
         self.assertEqual([h["address"] for h in rc.load_hosts()], ["ok.lan"])
 
+    def test_duplicate_ids_get_a_fresh_id(self):
+        self.write(rc.HOSTS_FILE, json.dumps({"hosts": [{"id": "same", "address": "a.lan"}, {"id": "same", "address": "b.lan"},
+                                                        {"id": "", "address": "c.lan"}]}))
+        with self.assertLogs("rc", level="WARNING"):
+            hosts = rc.load_hosts()
+        ids = [h["id"] for h in hosts]
+        self.assertEqual(ids[0], "same")
+        self.assertEqual(len(set(ids)), 3)
+        self.assertTrue(all(ids))
+
     def test_corrupt_file_is_set_aside_not_lost(self):
         self.write(rc.HOSTS_FILE, "{ this is not json")
         self.assertEqual(rc.load_hosts(), [])

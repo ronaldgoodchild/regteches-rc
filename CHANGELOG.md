@@ -3,6 +3,14 @@
 Newest first. The version number lives in one place, `APP_VERSION` in `rc_manager.py`; the window title, status bar,
 About box, guide page, log file, `RC.exe` file properties and the release file names all follow it.
 
+## Unreleased
+
+**Fixed**
+- RC no longer fails to start when two servers in `hosts.json` share the same id (for example after a hand edit or a
+  merged copy): the repeat gets a new id and the log says so.
+- The test suite no longer reads or writes the real `hosts.json` next to `rc_manager.py` when the installer tests run
+  first; every test module now uses a throw-away data folder.
+
 ## 3.1.0
 
 **New**

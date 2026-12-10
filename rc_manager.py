@@ -351,10 +351,17 @@ def load_hosts():
                     "ignored. Update RC before editing servers.", version, HOSTS_VERSION)
     elif version < HOSTS_VERSION:
         log.info("hosts.json is an older format (v%s); it will be upgraded to v%d on the next save", version, HOSTS_VERSION)
-    out, problems, skipped = [], [], 0
+    out, problems, skipped, seen = [], [], 0, set()
     for h in hosts:
         if isinstance(h, dict) and isinstance(h.get("address"), str) and h["address"].strip():
-            out.append(sanitize_host(h, problems))
+            h = sanitize_host(h, problems)
+            # every server needs its own id: the server list uses it as the row key, so a repeat (a hand-edited or
+            # merged hosts.json) would stop RC from starting. Give the second copy a fresh id instead.
+            if not isinstance(h.get("id"), str) or not h["id"] or h["id"] in seen:
+                problems.append(f"{h.get('name') or h['address']}: id {h.get('id')!r} is missing or used twice, gave it a new one")
+                h["id"] = uuid.uuid4().hex
+            seen.add(h["id"])
+            out.append(h)
         else:
             skipped += 1
     if skipped:
