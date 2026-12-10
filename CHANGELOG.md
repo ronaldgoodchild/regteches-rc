@@ -3,7 +3,7 @@
 Newest first. The version number lives in one place, `APP_VERSION` in `rc_manager.py`; the window title, status bar,
 About box, guide page, log file, `RC.exe` file properties and the release file names all follow it.
 
-## Unreleased
+## 3.1.1
 
 **Fixed**
 - RC no longer fails to start when two servers in `hosts.json` share the same id (for example after a hand edit or a
