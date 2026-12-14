@@ -41,3 +41,13 @@ sync_state.json
 
 # prototype: drive data (your own servers)
 drives/
+
+# copies of private data files made by sync programs
+hosts-*.json
+settings-*.json
+known_hosts-*
+identities-*.json
+proxies-*.json
+snippets-*.json
+notes-*.json
+rc-*.log

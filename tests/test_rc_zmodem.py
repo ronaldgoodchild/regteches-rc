@@ -394,7 +394,7 @@ class LoopbackTests(unittest.TestCase):
 
 # ─── the real lrzsz programs, through WSL ────────────────────────────────────
 
-LRZ = "/home/rgoodchild/lrz/x/usr/bin"
+LRZ = os.environ.get("RC_TEST_LRZ", "/home/user/lrz/x/usr/bin")   # folder inside WSL that holds sz and rz
 
 
 def have_lrzsz():
@@ -491,7 +491,7 @@ class RealLrzszTests(unittest.TestCase):
 
     def test_sending_to_the_real_rz(self):
         paths = make_files([("up_a.bin", 200000), ("up_empty.txt", 0), ("up_small.txt", 9), ("up_window.bin", 32768), ("up_ctl.bin", 300000)])
-        out = "/home/rgoodchild/zmtest_out"
+        out = "/tmp/zmtest_out"
         subprocess.run(["wsl", "-d", "Ubuntu", "--", "sh", "-c", f"rm -rf {out}; mkdir -p {out}"], timeout=30)
         proc = Proc(["wsl", "-d", "Ubuntu", "--", "sh", "-c", f"cd {out} && {LRZ}/rz -b -y"])
         self.addCleanup(proc.close)
