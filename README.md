@@ -746,6 +746,10 @@ under the main name.
 - Without a saved login, Remote Desktop asks for the password in the normal Windows window.
 - Windows only (uses `mstsc`, PowerShell and DPAPI).
 
+## Privacy
+
+RC sends nothing to us. What it stores on your computer, what is encrypted, and how to delete it: [PRIVACY.md](PRIVACY.md).
+
 ## License
 
 MIT - free to use, change and share. See `LICENSE`. Copyright (c) 2026 Ronald Goodchild (REGTeches).
