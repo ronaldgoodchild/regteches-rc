@@ -3,6 +3,20 @@
 Newest first. The version number lives in one place, `APP_VERSION` in `rc_manager.py`; the window title, status bar,
 About box, guide page, log file, `RC.exe` file properties and the release file names all follow it.
 
+## 3.2.0
+
+**Changed**
+- New look to match the other REGTeches sites and programs: the RC icon (taskbar, window, `RC.exe`, Setup wizard and
+  the manual's browser tab) is now the REGTeches griffin above the red `>_ RC` bar, drawn from `griffin.png`.
+- Help > About shows the griffin and REGTeches on the dark night blue of www.regteches.com instead of the red banner,
+  plus links to the other REGTeches sites.
+- The "REGTeches RC v… • Developed by Ronald Goodchild" text in the status bar and the version in the About box are
+  REGTeches blue instead of red.
+
+**Added**
+- Help > REGTeches sites: REGTeches.com, Software (bayareatech.com), Weather, NOC Console and Admin. The web manual's
+  footer has the same links.
+
 ## 3.1.1
 
 **Fixed**

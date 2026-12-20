@@ -56,7 +56,7 @@ shutil.rmtree(os.path.join(WORK, "dist"), ignore_errors=True)
 cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed", "--noupx",
        "--name", "RC", "--icon", ico, "--version-file", version_txt,
        "--distpath", os.path.join(WORK, "dist"), "--workpath", os.path.join(WORK, "work"), "--specpath", WORK,
-       "--paths", SRC, "--add-data", ico + os.pathsep + ".",
+       "--paths", SRC, "--add-data", ico + os.pathsep + ".", "--add-data", os.path.join(SRC, "griffin.png") + os.pathsep + ".",
        "--hidden-import", "rc_tools", "--hidden-import", "rc_icon", "--hidden-import", "rc_drivepick", "--hidden-import", "drive_pick", "--hidden-import", "rc_files", "--hidden-import", "rc_theme",
        "--hidden-import", "rc_terminal", "--hidden-import", "rc_monitor", "--hidden-import", "rc_identity", "--hidden-import", "rc_quick", "--hidden-import", "rc_transport", "--hidden-import", "rc_backup", "--hidden-import", "rc_netscan", "--hidden-import", "rc_localsrv", "--hidden-import", "rc_import", "--hidden-import", "rc_record", "--hidden-import", "rc_notes", "--hidden-import", "rc_glances", "--hidden-import", "rc_zmodem", "--hidden-import", "rc_prefs", "--hidden-import", "rc_sync", "--hidden-import", "rc_firewall", "--hidden-import", "rc_capture", "--hidden-import", "rc_totp", "--hidden-import", "rc_schemes", "--hidden-import", "rc_suggest", "--hidden-import", "rc_docker", "--hidden-import", "rc_cloud", "--hidden-import", "rc_hardware", "--hidden-import", "serial", "--hidden-import", "serial.tools.list_ports", "--hidden-import", "serial.tools.list_ports_windows", "--hidden-import", "pyte", "--hidden-import", "wcwidth",
        "--hidden-import", "paramiko", "--hidden-import", "cryptography", "--hidden-import", "PIL",
@@ -88,7 +88,7 @@ with open(os.path.join(PKG, "requirements-source.txt"), "w") as f:
     f.write("# Only needed to run the source code instead of RC.exe\nparamiko>=3.4\npyte>=0.8\ncryptography\npyserial>=3.5\n")
 src_dir = os.path.join(PKG, "source")
 os.makedirs(src_dir, exist_ok=True)
-for fn in ("rc_manager.py", "rc_files.py", "rc_tools.py", "rc_theme.py", "rc_terminal.py", "rc_monitor.py", "rc_identity.py", "rc_quick.py", "rc_transport.py", "rc_backup.py", "rc_netscan.py", "rc_localsrv.py", "rc_import.py", "rc_record.py", "rc_notes.py", "rc_glances.py", "rc_zmodem.py", "rc_prefs.py", "rc_sync.py", "rc_firewall.py", "rc_capture.py", "rc_totp.py", "rc_schemes.py", "rc_suggest.py", "rc_docker.py", "rc_cloud.py", "rc_hardware.py", "rc_icon.py", "rc_drives.py", "rc_drive_engine.py", "rc_ftpdrives.py", "rc_drivepick.py", "drive_pick.py", "rc.ico", "RC.bat"):
+for fn in ("rc_manager.py", "rc_files.py", "rc_tools.py", "rc_theme.py", "rc_terminal.py", "rc_monitor.py", "rc_identity.py", "rc_quick.py", "rc_transport.py", "rc_backup.py", "rc_netscan.py", "rc_localsrv.py", "rc_import.py", "rc_record.py", "rc_notes.py", "rc_glances.py", "rc_zmodem.py", "rc_prefs.py", "rc_sync.py", "rc_firewall.py", "rc_capture.py", "rc_totp.py", "rc_schemes.py", "rc_suggest.py", "rc_docker.py", "rc_cloud.py", "rc_hardware.py", "rc_icon.py", "rc_drives.py", "rc_drive_engine.py", "rc_ftpdrives.py", "rc_drivepick.py", "drive_pick.py", "rc.ico", "griffin.png", "RC.bat"):
     shutil.copy(os.path.join(SRC, fn), src_dir)
 if MEDIA and os.path.isdir(MEDIA):
     shots = os.path.join(PKG, "screenshots")
