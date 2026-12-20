@@ -50,7 +50,15 @@ except ImportError:  # shown as a friendly message when SSH/SFTP is used
 import rc_icon
 
 APP_NAME = "Remote Connection Manager"
-APP_VERSION = "3.1.1"
+# The other REGTeches sites: the same links are on regteches.com, bayareatech.com, the weather page and the web NOC
+SITE_LINKS = [
+    ("\U0001f310 REGTeches.com", "https://www.regteches.com/"),
+    ("\U0001f4be Software (bayareatech.com)", "https://www.bayareatech.com/"),
+    ("\u26c5 Weather", "https://www.regteches.com/weather/"),
+    ("\U0001f4e1 NOC Console", "https://noc.regteches.com/console"),
+    ("\U0001f512 Admin", "https://www.regteches.com/admin.php"),
+]
+APP_VERSION = "3.2.0"
 COMPANY = "REGTeches"
 AUTHOR = "Ronald Goodchild"
 FULL_TITLE = f"{COMPANY} {APP_NAME} v{APP_VERSION}  —  Developed by {AUTHOR}"
@@ -2700,7 +2708,7 @@ class App:
         self.nb.bind("<<NotebookTabChanged>>", lambda _: self.sidebar.follow(), add="+")
         ttk.Label(foot, textvariable=self.status, anchor="w", relief="sunken").pack(side="left", fill="x", expand=True)
         brand = ttk.Label(foot, text=f"  {COMPANY} RC v{APP_VERSION}  •  Developed by {AUTHOR}  ", relief="sunken",
-                          font=("Segoe UI", 9, "bold"), foreground="#d32f2f", cursor="hand2")
+                          font=("Segoe UI", 9, "bold"), foreground="#3385ff", cursor="hand2")
         brand.pack(side="right")
         brand.bind("<Button-1>", lambda _: self.about())
 
@@ -2811,6 +2819,11 @@ class App:
         help_m.add_command(label="\U0001f4d6 Manual (web page)", command=self.open_manual)
         help_m.add_command(label="Quick start guide (README)", command=self.open_readme)
         help_m.add_command(label="Keyboard shortcuts", command=self.show_shortcuts)
+        help_m.add_separator()
+        sites = tk.Menu(help_m, tearoff=0)
+        for label, url in SITE_LINKS:
+            sites.add_command(label=label, command=lambda u=url: webbrowser.open(u))
+        help_m.add_cascade(label="\U0001f310 REGTeches sites", menu=sites)
         help_m.add_command(label=f"ℹ About {COMPANY} RC", command=self.about)
         bar.add_cascade(label="Help", menu=help_m)
         self.root.bind("<Control-n>", lambda _: self.add_host())
@@ -3164,20 +3177,47 @@ class App:
         win.title(f"About {COMPANY} RC")
         win.transient(self.root)
         win.resizable(False, False)
-        head = tk.Frame(win, bg="#b71c1c")
+        # same look as regteches.com: the griffin and REG*Tech*es on the dark night blue
+        night, blue = "#0a0e17", "#3385ff"
+        head = tk.Frame(win, bg=night)
         head.pack(fill="x")
-        tk.Label(head, text="REG", bg="#b71c1c", fg="white", font=("Segoe UI", 26, "bold")).pack(side="left", padx=(18, 0), pady=10)
-        tk.Label(head, text="Teches", bg="#b71c1c", fg="#ffcdd2", font=("Segoe UI", 26, "bold")).pack(side="left", pady=10)
+        try:
+            win._griffin = tk.PhotoImage(file=rc_icon.GRIFFIN_FILE).subsample(4)   # 332x400 -> 83x100
+            tk.Label(head, image=win._griffin, bg=night).pack(side="left", padx=(16, 6), pady=8)
+        except tk.TclError:
+            pass
+        # REG + Tech (blue) + es drawn as one word, so there are no gaps between the parts
+        name_font = tkfont.Font(win, family="Segoe UI", size=26, weight="bold")
+        parts = (("REG", "white"), ("Tech", blue), ("es", "white"))
+        word = tk.Canvas(head, bg=night, highlightthickness=0, width=sum(name_font.measure(t) for t, _ in parts) + 4,
+                         height=name_font.metrics("linespace") + 4)
+        x = 2
+        for text, colour in parts:
+            word.create_text(x, 2, text=text, fill=colour, font=name_font, anchor="nw")
+            x += name_font.measure(text)
+        word.pack(side="left", padx=(4 if hasattr(win, "_griffin") else 18, 0), pady=10)
+        win._name_font = name_font
         body = ttk.Frame(win, padding=18)
         body.pack(fill="both", expand=True)
         ttk.Label(body, text=f"{APP_NAME}", font=("Segoe UI", 15, "bold")).pack(anchor="w")
-        ttk.Label(body, text=f"Version {APP_VERSION}", font=("Segoe UI", 10, "bold"), foreground="#d32f2f").pack(anchor="w")
+        ttk.Label(body, text=f"Version {APP_VERSION}", font=("Segoe UI", 10, "bold"), foreground="#3385ff").pack(anchor="w")
         ttk.Label(body, justify="left", wraplength=420, text=(
             "\nOne window for every server in your lab or office: SSH terminal tabs, a two-pane SFTP/FTP file manager, "
             "Remote Desktop, web consoles, SSH tunnels, saved commands, one-click SSH key setup and seven colour "
             "themes.\n")).pack(anchor="w")
         ttk.Label(body, text=f"Developed by {AUTHOR}", font=("Segoe UI", 11, "bold")).pack(anchor="w")
-        ttk.Label(body, text=f"\u00a9 2026 {COMPANY}  \u2022  Jacksonville, FL  \u2022  All rights reserved").pack(anchor="w", pady=(2, 12))
+        ttk.Label(body, text=f"\u00a9 2026 {COMPANY}  \u2022  Jacksonville, FL  \u2022  All rights reserved").pack(anchor="w", pady=(2, 8))
+        links = ttk.Frame(body)
+        links.pack(anchor="w", pady=(0, 12))
+        link_bg = ttk.Style().lookup("TFrame", "background") or None
+        for i, (label, url) in enumerate(SITE_LINKS):
+            if i:
+                ttk.Label(links, text="\u00b7").pack(side="left", padx=3)
+            link = tk.Label(links, text=label.split(" (")[0], fg="#3385ff", cursor="hand2", font=("Segoe UI", 9, "underline"))
+            if link_bg:
+                link.configure(bg=link_bg)
+            link.pack(side="left")
+            link.bind("<Button-1>", lambda _e, u=url: webbrowser.open(u))
         ttk.Button(body, text="Close", command=win.destroy).pack(anchor="e")
         win.update_idletasks()
         win.geometry("+%d+%d" % (self.root.winfo_rootx() + 120, self.root.winfo_rooty() + 100))

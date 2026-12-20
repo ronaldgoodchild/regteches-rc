@@ -1,7 +1,7 @@
-"""The REGTeches RC icon: the hexagon R mark above a red RC terminal bar.
+"""The REGTeches RC icon: the REGTeches griffin above a red RC terminal bar.
 
 rc.ico (kept next to this file) is what the app uses, so Pillow is only needed
-to redraw it:  python rc_icon.py
+to redraw it:  python rc_icon.py   (the griffin comes from griffin.png next to this file)
 """
 import ctypes
 import os
@@ -16,64 +16,35 @@ except ImportError:
 BLUE, LIGHT, PINK = (51, 133, 255, 255), (111, 168, 255, 255), (255, 77, 121, 255)
 NIGHT, RED, WHITE, GREEN = (13, 20, 34, 255), (211, 47, 47, 255), (255, 255, 255, 255), (52, 199, 89, 255)
 ICON_SIZES = (16, 20, 24, 32, 40, 48, 64, 128, 256)
-ICON_FILE = os.path.join(getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))), "rc.ico")
+HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+ICON_FILE = os.path.join(HERE, "rc.ico")
+GRIFFIN_FILE = os.path.join(HERE, "griffin.png")   # the REGTeches logo (same as regteches.com / bayareatech.com)
 
 
 def logo(size=256):
-    """The icon as a Pillow image, or None without Pillow.
+    """The icon as a Pillow image, or None without Pillow (or without griffin.png).
 
-    At 32 pixels and below the hexagon and the letters are left out so it stays readable.
+    At 32 pixels and below the griffin and the bar get more room and the bar shows only >_ so it stays readable.
     """
-    if Image is None:
+    if Image is None or not os.path.isfile(GRIFFIN_FILE):
         return None
     scale = 1024
     small = size <= 32
     base = Image.new("RGBA", (scale, scale), (0, 0, 0, 0))
     ImageDraw.Draw(base).rounded_rectangle(
         (8, 8, scale - 9, scale - 9), radius=200, fill=NIGHT, outline=(41, 74, 128, 255), width=14)
+
+    # the griffin, centred above the bar, with a soft blue glow behind it
+    griffin = Image.open(GRIFFIN_FILE).convert("RGBA")
+    box_top, box_bottom = (40, 730) if small else (70, 720)
+    height = box_bottom - box_top
+    width = round(griffin.width * height / griffin.height)
+    griffin = griffin.resize((width, height), Image.LANCZOS)
     mark = Image.new("RGBA", base.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(mark)
-
-    # the mark is laid out on the REGTeches logo's own 48 x 48 grid
-    k, cx, cy = (14.0, 512, 404) if not small else (21.0, 512, 370)
-
-    def at(x, y):
-        return (cx + (x - 24) * k, cy + (y - 24) * k)
-
-    def dot(p, r, colour):
-        x, y = at(*p)
-        d.ellipse((x - r * k, y - r * k, x + r * k, y + r * k), fill=colour)
-
-    def line(points, colour, width):
-        d.line([at(*p) for p in points], fill=colour, width=round(width * k))
-        for p in points:  # round ends and smooth bends
-            dot(p, width / 2, colour)
-
-    def curve(p0, p1, p2, steps=24):
-        return [tuple((1 - t) ** 2 * a + 2 * (1 - t) * t * b + t ** 2 * c for a, b, c in zip(p0, p1, p2))
-                for t in (i / steps for i in range(steps + 1))]
-
-    if not small:
-        corners = [(24, 2), (43, 13), (43, 35), (24, 46), (5, 35), (5, 13)]
-        d.polygon([at(*p) for p in corners], fill=(51, 133, 255, 38))
-        for a, b in zip(corners, corners[1:] + corners[:1]):
-            line([a, b], BLUE, 1.8)
-        for p in corners:
-            dot(p, 2.2, BLUE)
-    stem, bar = (3.6, 3.3) if not small else (5.2, 4.8)
-    left, mid, right, foot = (15.5, 24.5, 33.5, 34) if not small else (14, 25, 35, 36)
-    top, waist, bottom = (12.5, 25.5, 36) if not small else (11, 27, 39)
-    half = (top + waist) / 2
-    line([(left, top), (left, bottom)], BLUE, stem)
-    bowl = curve((mid, top), (right, top), (right, half)) + curve((right, half), (right, waist), (mid, waist))[1:]
-    line([(left, top)] + bowl + [(left, waist)], BLUE, bar)
-    line([(mid, waist), (foot, bottom)], PINK, stem)
-    if not small:
-        for p, r, c in (((left, top), 2.5, BLUE), ((mid, top), 2.0, LIGHT), ((left, waist), 2.5, BLUE),
-                        ((mid, waist), 2.0, LIGHT), ((left, bottom), 2.2, BLUE), ((foot, bottom), 2.5, PINK)):
-            dot(p, r, c)
-
-    base.alpha_composite(mark.filter(ImageFilter.GaussianBlur(14)))
+    mark.paste(griffin, ((scale - width) // 2, box_top), griffin)
+    glow = Image.new("RGBA", base.size, BLUE[:3] + (0,))
+    glow.putalpha(mark.getchannel("A").point(lambda a: a * 0.55))
+    base.alpha_composite(glow.filter(ImageFilter.GaussianBlur(26)))
     base.alpha_composite(mark)
 
     # the terminal bar underneath: >_ and RC
