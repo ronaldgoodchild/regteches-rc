@@ -58,7 +58,7 @@ SITE_LINKS = [
     ("\U0001f4e1 NOC Console", "https://noc.regteches.com/console"),
     ("\U0001f512 Admin", "https://www.regteches.com/admin.php"),
 ]
-APP_VERSION = "3.2.0"
+APP_VERSION = "3.2.1"
 COMPANY = "REGTeches"
 AUTHOR = "Ronald Goodchild"
 FULL_TITLE = f"{COMPANY} {APP_NAME} v{APP_VERSION}  —  Developed by {AUTHOR}"
