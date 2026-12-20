@@ -3,6 +3,13 @@
 Newest first. The version number lives in one place, `APP_VERSION` in `rc_manager.py`; the window title, status bar,
 About box, guide page, log file, `RC.exe` file properties and the release file names all follow it.
 
+## 3.2.1
+
+**Changed**
+- Bigger icon in the Start menu, taskbar and title bar: at 48 pixels and below the griffin now fills the whole tile
+  (about 1.5 times bigger than in 3.2.0) and a small red `>_` badge in the corner stands in for the `>_ RC` bar. The
+  large icon has a bigger griffin and a wider bar too.
+
 ## 3.2.0
 
 **Changed**

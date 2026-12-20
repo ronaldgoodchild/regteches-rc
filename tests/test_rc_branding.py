@@ -89,8 +89,8 @@ class BrandingTests(unittest.TestCase):
             root.destroy()
 
     def test_version(self):
-        self.assertEqual(rc.APP_VERSION, "3.2.0")
-        self.assertIn("## 3.2.0", open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8").read())
+        self.assertEqual(rc.APP_VERSION, "3.2.1")
+        self.assertIn("## 3.2.1", open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8").read())
 
 
 if __name__ == "__main__":
